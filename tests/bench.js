@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const S = process.env.BEREA_TEST || '/tmp/berea-test', APP = process.env.APP || path.resolve(__dirname, '..');
 fs.mkdirSync(S, { recursive: true });
-const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.css': 'text/css' };
 const log = { asked: [], missing: [], errors: [] };
 const net = { off: false, status: {}, delay: 0 };   // knobs a test can turn
 // Fetched once, then read from disk. Returns null when the address doesn't exist.
@@ -13,16 +13,6 @@ function keep(url, file) {
   try { execFileSync('curl', ['-sSfL', '--retry', '4', '-o', file + '.part', url], { stdio: 'pipe' }); fs.renameSync(file + '.part', file); return file; } catch (e) { return null; }
 }
 const github = (p) => keep('https://raw.githubusercontent.com' + p, S + '/github' + decodeURIComponent(p));
-function npm(name, version, inside) {
-  const at = `${S}/npm/${name.replace(/\W+/g, '-')}-${version}`, short = name.split('/').pop();
-  if (!fs.existsSync(at)) { const tgz = keep(`https://registry.npmjs.org/${name}/-/${short}-${version}.tgz`, at + '.tgz'); if (!tgz) return null; fs.mkdirSync(at); execFileSync('tar', ['-xzf', tgz, '-C', at]); }
-  return `${at}/package/${inside}`;
-}
-const FONT = (d, f) => { const m = /^(.*)-([\d.]+)$/.exec(d); return npm('@fontsource-variable/' + m[1], m[2], 'files/' + f + '.woff2') || ''; };
-const fontCss = [['Fraunces', 'fraunces-6.0.2', 'fraunces-latin-standard-normal'], ['Source Serif 4', 'source-serif-4-6.0.2', 'source-serif-4-latin-standard-normal'],
-  ['Source Serif 4', 'source-serif-4-6.0.2', 'source-serif-4-latin-standard-italic', 'italic'], ['Source Serif 4', 'source-serif-4-6.0.2', 'source-serif-4-greek-standard-normal', 'normal', 'U+0370-03FF,U+1F00-1FFF'],
-  ['Inter', 'inter-6.0.1', 'inter-latin-standard-normal']]
-  .map(([n, d, f, st, r]) => `@font-face{font-family:'${n}';src:url(https://fonts.gstatic.com/${d}/${f}.woff2) format('woff2');font-weight:100 900;font-style:${st || 'normal'};${r ? 'unicode-range:' + r + ';' : ''}}`).join('\n');
 let kjvBooks;
 function bookList() {
   if (!kjvBooks) { const s = fs.readFileSync(APP + '/berea.html', 'utf8').match(/const BOOKS = \[([\s\S]*?)\n  \];/)[1]; kjvBooks = [...s.matchAll(/name: "([^"]+)".*?usfm: "(\w+)", file: "([^"]+)"/g)].map((m) => ({ name: m[1], usfm: m[2], file: m[3] })); }
@@ -61,11 +51,9 @@ function answer(url) {
   if (net.hook && u.hostname === 'berea.test' && /berea\.html|^\/$/.test(p)) { // lets a test call the app's own functions
     const h = fs.readFileSync(APP + '/berea.html', 'utf8'); return { status: 200, contentType: 'text/html; charset=utf-8', body: h.replace('\n  boot();\n', `\n  window.app = { ${net.hook} };\n  boot();\n`) };
   }
+  // A test can swap PeerJS for a stand-in that connects two browsers on this machine.
+  if (u.hostname === 'berea.test' && net.peer && p === '/vendor/peerjs.min.js') return { status: 200, contentType: 'text/javascript', body: net.peer };
   if (u.hostname === 'berea.test') return file((net.app || APP) + (p === '/' ? '/berea.html' : p));
-  if (u.hostname === 'fonts.googleapis.com') return { status: 200, body: fontCss, contentType: 'text/css' };
-  if (u.hostname === 'fonts.gstatic.com') { const [, d, f] = p.split('/'); return file(FONT(d, f.replace('.woff2', ''))); }
-  if (u.hostname === 'unpkg.com' && net.peer) return { status: 200, contentType: 'text/javascript', body: net.peer };
-  if (u.hostname === 'unpkg.com') return file(npm('peerjs', '1.5.5', 'dist/peerjs.min.js') || '');
   let m;
   if (u.hostname === 'raw.githubusercontent.com') return file(github(u.pathname) || '');
   if (u.hostname === 'bolls.life' && /translations\/KJV\.json/.test(p)) return file(taggedKjv());
@@ -100,4 +88,4 @@ async function open(o = {}) {
   await page.goto('https://berea.test/berea.html' + (o.hash || ''));
   return { ctx, page, profile };
 }
-module.exports = { open, log, net, S, APP };
+module.exports = { open, answer, log, net, S, APP };

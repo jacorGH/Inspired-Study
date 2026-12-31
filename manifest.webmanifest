@@ -1,0 +1,10 @@
+{
+  "name": "Berea Study Bible",
+  "short_name": "Berea",
+  "start_url": "berea.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5C1A24",
+  "theme_color": "#5C1A24",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}

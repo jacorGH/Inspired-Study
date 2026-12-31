@@ -9,9 +9,7 @@
 <title>Berea — Study Bible</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
 
 <!--
   BEREA — a single-file, mobile-first study Bible reader.
@@ -68,6 +66,17 @@
 -->
 
 <style>
+  /* The three typefaces live in vendor/fonts, so the page needs no other site to look right. */
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/fraunces-latin.woff2) format('woff2'); unicode-range: U+20-7E,U+A0-FF,U+131,U+152-153,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EA7,U+1EAA-1EAD,U+1EB8-1EB9,U+1EBE-1EC1,U+1EC4-1EC7,U+1ECC-1ECD,U+1ED0-1ED3,U+1ED6-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215; }
+  @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/fraunces-latin-ext.woff2) format('woff2'); unicode-range: U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1CC,U+1D9-1DA,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E43,U+1E46-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E5F,U+1E62-1E65,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD; }
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/source-serif-4-latin.woff2) format('woff2'); unicode-range: U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-309,U+323,U+329,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215; }
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/source-serif-4-latin-ext.woff2) format('woff2'); unicode-range: U+20,U+A0,U+100-12B,U+12E-130,U+134-151,U+154-165,U+168-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E6-1E7,U+1F8-1F9,U+218-21B,U+237,U+251,U+259,U+261,U+2B0,U+2B2-2B3,U+2B7-2B8,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D9C,U+1DA0,U+1DBB,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E36-1E3B,U+1E3E-1E3F,U+1E42-1E49,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AE,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BD,U+20BF,U+2113; }
+  @font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/source-serif-4-greek.woff2) format('woff2'); unicode-range: U+20,U+A0,U+374-375,U+37E,U+384-38A,U+38C,U+38E-3A1,U+3A3-3CE,U+3D7,U+3D9,U+3DB,U+3DD,U+3E1; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0,U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0,U+20,U+A0,U+100-130,U+132-148,U+14A-151,U+154-1C3,U+1C5-254,U+256-27B,U+27E-284,U+286-290,U+292-2A4,U+2A6-2BA,U+2BC-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-301,U+303-304,U+308-309,U+323,U+1D00,U+1D0D,U+1D1B,U+1D43,U+1D47-1D49,U+1D4D,U+1D4F-1D50,U+1D52,U+1D56-1D58,U+1D5B,U+1D62-1D65,U+1D9C,U+1DA0,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9D-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20AF,U+20B1-20B5,U+20B8-20BA,U+20BC-20BF,U+2113,U+2C7C,U+2C7F,U+A7FF; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/inter-greek.woff2) format('woff2'); unicode-range: U+0,U+20,U+A0,U+374-376,U+37A-37F,U+384-38A,U+38C,U+38E-3A1,U+3A3-3D7,U+3DC-3DD,U+3F0-3F6,U+3F9-3FA,U+3FC-3FF; }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(vendor/fonts/inter-greek-ext.woff2) format('woff2'); unicode-range: U+0,U+20,U+A0,U+1F00-1F15,U+1F18-1F1D,U+1F20-1F45,U+1F48-1F4D,U+1F50-1F57,U+1F59,U+1F5B,U+1F5D,U+1F5F-1F7D,U+1F80-1FB4,U+1FB6-1FC4,U+1FC6-1FD3,U+1FD6-1FDB,U+1FDD-1FEF,U+1FF2-1FF4,U+1FF6-1FFE; }
+
   :root {
     --page: #FAF6EC;
     --page-dim: #F1EBDA;
@@ -660,6 +669,18 @@
   .sheet-actions input { font-weight: 400; width: 100%; }
   .sheet-actions button.primary { background: var(--cover); color: var(--cover-text); border: none; }
   .sheet-actions button.ghost { background: none; border: none; color: var(--ink-soft); }
+  .ready-list { display: flex; flex-direction: column; gap: 8px; max-height: min(48vh, calc(100vh - 200px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .ready-list button { flex: 0 0 auto; }
+  .ready-list small { display: block; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+  #coverArt { display: block; width: 180px; height: 180px; margin: 2px auto 16px; border-radius: 17%; }
+  .notes-find { width: 100%; font-family: var(--font-ui); font-size: 16px; padding: 11px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
+  .note-row { display: block; width: 100%; min-height: 48px; text-align: left; margin-bottom: 8px; padding: 10px 12px; border: 1px solid var(--line); border-left-width: 6px; border-radius: 9px; background: var(--panel); color: var(--ink); font-size: 14.5px; }
+  .note-row strong { display: block; font-family: var(--font-ui); color: var(--cover); }
+  .note-row span { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .note-row.mark-yellow { border-left-color: #E0B81F; }
+  .note-row.mark-green { border-left-color: #5E9E5A; }
+  .note-row.mark-blue { border-left-color: #4F86B8; }
+  .note-row.mark-pink { border-left-color: #CC6F8E; }
   #listenDeviceBtn, #listenNarratedBtn { line-height: 1.4; padding: 12px 14px; }
   #narratedBar {
     background: var(--page-dim); border: 1px solid var(--gilt-soft); border-radius: 9px;
@@ -700,7 +721,17 @@
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  #updateBar {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-top: 2px solid var(--gilt); background: var(--panel); font-family: var(--font-ui); font-size: 13.5px;
+  }
+  #updateBar[hidden] { display: none; }
+  #updateBar span { flex: 1; }
+  #updateBar button { min-height: 44px; min-width: 72px; }
+  #updateLater { background: none; border: none; color: var(--cover); font-weight: 600; }
+
   /* ---------- Study (mesh session) ---------- */
+  .study-problem { border-color: var(--gilt); background: var(--hl-yellow); color: var(--ink); }
   .roster-row {
     padding: 9px 12px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 10px;
     background: var(--panel); display: flex; justify-content: space-between; align-items: center;
@@ -1005,6 +1036,7 @@
     </section>
 
     <section id="view-library" class="view">
+      <img id="coverArt" src="art/cover.jpg" width="180" height="180" alt="">
       <div class="testament-label" style="margin-top:0">Language / Idioma</div>
       <div class="seg-toggle" id="langToggle">
         <button data-lang="en" type="button">English</button>
@@ -1064,7 +1096,9 @@
         <button data-jmode="plan" type="button" data-i18n="journal_mode_plan">Plan</button>
         <button data-jmode="memory" type="button" data-i18n="journal_mode_memory">Memory</button>
         <button data-jmode="outline" type="button" data-i18n="journal_mode_outline">Outlines</button>
+        <button data-jmode="notes" type="button" data-i18n="journal_mode_notes">Notes</button>
       </div>
+      <div id="backupNudge"></div>
       <div id="journalBody"></div>
     </section>
 
@@ -1081,6 +1115,12 @@
     </div>
     <div id="notesBody"></div>
   </div>
+  </div>
+
+  <div id="updateBar" hidden>
+    <span data-i18n="update_ready">A newer Berea is ready.</span>
+    <button type="button" class="dl" id="updateNow" data-i18n="update_now">Update</button>
+    <button type="button" id="updateLater" data-i18n="update_later">Later</button>
   </div>
 
   <div id="tabstrip"></div>
@@ -1103,6 +1143,14 @@
       <button class="modal-close" id="pickerClose" type="button">×</button>
     </div>
     <div class="modal-body" id="pickerBody"></div>
+  </div>
+</div>
+
+<!-- New tab -->
+<div id="tabSheetBackdrop" class="sheet-backdrop">
+  <div class="sheet">
+    <div class="sheet-ref" id="tabSheetTitle"></div>
+    <div class="sheet-actions" id="tabSheetActions"></div>
   </div>
 </div>
 
@@ -1336,9 +1384,9 @@
 
 <div id="toast"></div>
 
-<!-- PeerJS: WebRTC signaling only (via peerjs.com's free public broker) —
-     actual study data goes directly peer-to-peer, never through a server. -->
-<script src="https://unpkg.com/peerjs@1/dist/peerjs.min.js"></script>
+<!-- PeerJS 1.5.5, kept in vendor/ so Berea opens with no signal. It only introduces the
+     phones to each other; study data then goes directly from phone to phone. -->
+<script src="vendor/peerjs.min.js"></script>
 
 <script>
 (function () {
@@ -3064,9 +3112,58 @@
         }
       });
     });
-    $("#tabAddBtn").addEventListener("click", () => {
-      pinCurrentAsNewTab();
-    });
+    $("#tabAddBtn").addEventListener("click", openNewTabSheet);
+  }
+
+  /* ---- New tab: this chapter, or an Old Testament passage beside where the New quotes it ---- */
+  const OT_IN_NT = [
+    ["Born of a virgin", "Nacido de una virgen", [["Isaiah", 7, 14], ["Matthew", 1, 22, 23]]],
+    ["Out of Bethlehem", "De Bel\u00e9n saldr\u00e1", [["Micah", 5, 2], ["Matthew", 2, 5, 6]]],
+    ["Out of Egypt", "De Egipto llam\u00e9 a mi Hijo", [["Hosea", 11, 1], ["Matthew", 2, 14, 15]]],
+    ["A voice in the wilderness", "Voz que clama en el desierto", [["Isaiah", 40, 3], ["Matthew", 3, 3], ["Mark", 1, 2, 3], ["John", 1, 23]]],
+    ["Not by bread alone", "No solo de pan", [["Deuteronomy", 8, 3], ["Matthew", 4, 4], ["Luke", 4, 4]]],
+    ["The King on a colt", "El Rey sobre un pollino", [["Zechariah", 9, 9], ["Matthew", 21, 4, 5], ["John", 12, 14, 15]]],
+    ["The rejected stone", "La piedra desechada", [["Psalms", 118, 22, 23], ["Matthew", 21, 42], ["Acts", 4, 11], ["1 Peter", 2, 7]]],
+    ["David calls him Lord", "David lo llama Se\u00f1or", [["Psalms", 110, 1], ["Matthew", 22, 43, 44], ["Acts", 2, 34, 35]]],
+    ["They cast lots", "Echaron suertes", [["Psalms", 22, 18], ["John", 19, 23, 24]]],
+    ["Into your hands", "En tus manos", [["Psalms", 31, 5], ["Luke", 23, 46]]],
+    ["They will look on him", "Mirar\u00e1n al que traspasaron", [["Zechariah", 12, 10], ["John", 19, 37]]],
+    ["By his stripes", "Por sus heridas", [["Isaiah", 53, 4, 6], ["Matthew", 8, 17], ["1 Peter", 2, 24, 25]]],
+    ["I will pour out my Spirit", "Derramar\u00e9 mi Esp\u00edritu", [["Joel", 2, 28, 32], ["Acts", 2, 16, 21]]],
+    ["The just shall live by faith", "El justo por la fe vivir\u00e1", [["Habakkuk", 2, 4], ["Romans", 1, 17], ["Galatians", 3, 11], ["Hebrews", 10, 38]]],
+  ];
+  function openNewTabSheet() {
+    const es = state.uiLang === "es" ? 1 : 0;
+    $("#tabSheetTitle").textContent = t("tab_new");
+    $("#tabSheetActions").innerHTML = `
+      <button type="button" class="primary" id="tabThisChapter">${escapeHtml(msg("tab_this_chapter", { ref: refLabel(state.book.name, state.chapter) }))}</button>
+      <div class="testament-label" style="margin:8px 0 0">${t("tab_ready")}</div>
+      <div class="ready-list">${OT_IN_NT.map((set, i) => `
+        <button type="button" data-ready="${i}">${escapeHtml(set[es])}<small>${set[2].map((r) => escapeHtml(refLabel(r[0], r[1], r[2], r[3]))).join(" \u00b7 ")}</small></button>`).join("")}</div>
+      <button type="button" class="ghost" id="tabSheetClose">${t("close")}</button>`;
+    $("#tabSheetBackdrop").classList.add("show");
+    const shut = () => $("#tabSheetBackdrop").classList.remove("show");
+    $("#tabSheetClose").addEventListener("click", shut);
+    $("#tabThisChapter").addEventListener("click", () => { shut(); pinCurrentAsNewTab(); });
+    $$("#tabSheetActions [data-ready]").forEach((b) => b.addEventListener("click", () => {
+      shut();
+      addReadyTab(OT_IN_NT[Number(b.dataset.ready)], es);
+    }));
+  }
+  function addReadyTab(set, es) {
+    const label = set[es], tabs = loadTabs();
+    let tab = tabs.find((x) => x.label === label);
+    if (!tab) {
+      // A New Testament only translation can't show the Old Testament side.
+      const trId = TRANSLATIONS[state.readTr].ntOnly ? "KJV" : state.readTr;
+      tab = { id: "t_" + Date.now(), label, translationId: trId,
+        refs: set[2].map((r) => ({ book: r[0], chapter: r[1], verseStart: r[2], verseEnd: r[3] || r[2] })) };
+      tabs.push(tab);
+      saveTabs(tabs);
+      renderTabStrip();
+      broadcastTabAdd(tab);
+    }
+    openTab(tab.id);
   }
 
   async function openTab(tabId) {
@@ -3295,6 +3392,7 @@
       return;
     }
     if (ctx.sheet === "guide") { resumeGuide(ctx.payload); return; }
+    if (ctx.sheet === "journal") { setView("journal"); return; }
     if (ctx.sheet === "tab" && ctx.payload) {
       // Reached from a tab's own passage list, not from Search -- reopen
       // that tab directly rather than routing through Search at all.
@@ -3662,7 +3760,8 @@
     $("#vsNoteInput").placeholder = t("vs_note_placeholder");
     $("#vsNoteInput").value = "";
     $("#vsNoteStatus").textContent = "";
-    getNote(noteRef).then((existing) => { $("#vsNoteInput").value = existing || ""; });
+    // Don't write over something typed while the saved note was still being read.
+    getNote(noteRef).then((existing) => { if (!$("#vsNoteInput").value) $("#vsNoteInput").value = existing || ""; });
     getHighlight(`${bookName}|${chapter}|${verse}`).then((current) => {
       $("#vsSwatches").innerHTML = HL_CYCLE.map((c) => {
         const cls = c ? "swatch hl-" + c : "swatch none";
@@ -3800,10 +3899,25 @@
      Bump DATA_VERSION whenever a file in data/ changes, or phones keep the
      copy they already have.
   ===================================================================== */
-  const APP_VERSION = "2.0";
+  const APP_VERSION = "2.2";
   const DATA_VERSION = 1;
 
   Object.assign(STRINGS.en, {
+    backup_nudge: "Your notes and prayers are kept only on this phone. Save a backup now and then.",
+    backup_nudge_save: "Save backup", backup_saved: "Backup saved", backup_failed: "Couldn't save the backup.",
+    journal_mode_notes: "Notes", notes_find: "Search your notes\u2026", notes_marked: "Highlighted",
+    notes_empty: "Nothing here yet. Tap a verse while reading to write a note or highlight it.", notes_none: "No note or highlight matches.",
+    tab_new: "New tab", tab_this_chapter: "This chapter ({ref})", tab_ready: "Old Testament in the New",
+    update_ready: "A newer Berea is ready.", update_now: "Update", update_later: "Later",
+    update_in_study: "Updating restarts Berea, so you'll leave the study for a moment. Update now?",
+    study_joining: "Joining {code}\u2026", study_bad_code: "Enter the study's 6-letter code.",
+    study_no_files: "The study files didn't load. Check your signal, then close Berea and open it again.",
+    study_no_service: "Couldn't reach the service that introduces the phones.", study_no_service_hint: "Check your signal, then try again.",
+    study_no_code: "No study is open with the code {code}.", study_no_code_hint: "Check the code. The leader needs Berea open on their phone.",
+    study_blocked: "Your phone couldn't connect to the leader's phone.",
+    study_blocked_hint: "This can happen on mobile data. Put both phones on the same Wi-Fi, then try again.",
+    intro_new: "New here?", intro_text: "There's a short guide under \u2630 Berea \u203a How to use Berea \u2014 or just start reading.",
+    intro_show: "Show me the guide", intro_dismiss: "Dismiss",
     vs_study: "Study this verse",
     guide_notes: "Notes", guide_who: "Who", guide_scholars: "Scholars", guide_parallels: "Parallels", guide_book: "Book",
     lang_hint: "Switches the menus, the verse menu, the study pages and the notes. Some parts are still in English.",
@@ -3885,6 +3999,21 @@
     credit_scholars: "Public domain, from the Free Use Bible API (bible.helloao.org).",
   });
   Object.assign(STRINGS.es, {
+    backup_nudge: "Tus notas y oraciones se guardan solo en este tel\u00e9fono. Guarda una copia de vez en cuando.",
+    backup_nudge_save: "Guardar copia", backup_saved: "Copia guardada", backup_failed: "No se pudo guardar la copia.",
+    journal_mode_notes: "Notas", notes_find: "Busca en tus notas\u2026", notes_marked: "Resaltado",
+    notes_empty: "Todav\u00eda no hay nada. Toca un vers\u00edculo al leer para escribir una nota o resaltarlo.", notes_none: "Ninguna nota o resaltado coincide.",
+    tab_new: "Pesta\u00f1a nueva", tab_this_chapter: "Este cap\u00edtulo ({ref})", tab_ready: "El Antiguo Testamento en el Nuevo",
+    update_ready: "Hay una versi\u00f3n nueva de Berea.", update_now: "Actualizar", update_later: "Luego",
+    update_in_study: "Al actualizar, Berea se reinicia y sales del estudio por un momento. \u00bfActualizar ahora?",
+    study_joining: "Uni\u00e9ndote a {code}\u2026", study_bad_code: "Escribe el c\u00f3digo de 6 letras del estudio.",
+    study_no_files: "No se cargaron los archivos del estudio. Revisa tu se\u00f1al, cierra Berea y \u00e1brela de nuevo.",
+    study_no_service: "No se pudo llegar al servicio que presenta los tel\u00e9fonos.", study_no_service_hint: "Revisa tu se\u00f1al e int\u00e9ntalo de nuevo.",
+    study_no_code: "No hay ning\u00fan estudio abierto con el c\u00f3digo {code}.", study_no_code_hint: "Revisa el c\u00f3digo. El l\u00edder necesita tener Berea abierta en su tel\u00e9fono.",
+    study_blocked: "Tu tel\u00e9fono no pudo conectarse con el del l\u00edder.",
+    study_blocked_hint: "Puede pasar con datos m\u00f3viles. Conecten los dos tel\u00e9fonos a la misma red Wi-Fi e int\u00e9ntalo de nuevo.",
+    intro_new: "\u00bfPrimera vez?", intro_text: "Hay una gu\u00eda corta en \u2630 Berea, o empieza a leer.",
+    intro_show: "Ver la gu\u00eda", intro_dismiss: "Cerrar",
     vs_study: "Estudiar este vers\u00edculo",
     guide_notes: "Notas", guide_who: "Qui\u00e9n", guide_scholars: "Eruditos", guide_parallels: "Paralelos", guide_book: "Libro",
     lang_hint: "Cambia los men\u00fas, el men\u00fa del vers\u00edculo, las p\u00e1ginas de estudio y las notas. Algunas partes siguen en ingl\u00e9s.",
@@ -6698,11 +6827,83 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     });
   }
 
+  // Says so, once a month at most, when there is writing on this phone that has no recent backup.
+  const DAY = 86400000;
+  async function renderBackupNudge() {
+    const box = $("#backupNudge");
+    if (!box) return;
+    const lists = await Promise.all([getAllHighlights(), getAllNotes(), allPrayers(), getAllOutlines(), getAllMemoryVerses()]).catch(() => []);
+    if (!lists.some((l) => l.length)) { box.innerHTML = ""; return; }
+    const when = (key) => Number(localStorage.getItem(key)) || 0;
+    if (!when("berea.writingSince")) localStorage.setItem("berea.writingSince", String(Date.now()));
+    // Two weeks' grace for someone who has just started, a month after a backup or "Later".
+    const due = Date.now() - when("berea.writingSince") > 14 * DAY
+      && Date.now() - Math.max(when("berea.backupAt"), when("berea.backupLaterAt")) > 30 * DAY;
+    if (!due) { box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="hint backup-nudge">${t("backup_nudge")}
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button type="button" class="dl" id="nudgeSaveBtn" style="flex:1;min-height:44px">${t("backup_nudge_save")}</button>
+        <button type="button" class="leave-btn" id="nudgeLaterBtn" style="flex:1;min-height:44px">${t("update_later")}</button>
+      </div></div>`;
+    $("#nudgeSaveBtn").addEventListener("click", async () => {
+      try { await exportBackup(); box.innerHTML = ""; toast(t("backup_saved")); }
+      catch (e) { toast(t("backup_failed")); }
+    });
+    $("#nudgeLaterBtn").addEventListener("click", () => {
+      localStorage.setItem("berea.backupLaterAt", String(Date.now()));
+      box.innerHTML = "";
+    });
+  }
+
+  /* ---- every note and highlight in one searchable list ---- */
+  async function renderMyNotes() {
+    const body = $("#journalBody");
+    const [notes, highlights] = await Promise.all([getAllNotes(), getAllHighlights()]);
+    if (state.journalMode !== "notes") return; // moved on while reading the database
+    const byRef = new Map();
+    const at = (ref) => {
+      if (!byRef.has(ref)) {
+        const [book, chapter, verse] = ref.split("|");
+        byRef.set(ref, { book, chapter: Number(chapter), verse: Number(verse), text: "", color: "" });
+      }
+      return byRef.get(ref);
+    };
+    notes.forEach((n) => { at(n.ref).text = n.text; });
+    highlights.forEach((h) => { at(h.ref).color = h.color; });
+    const order = (x) => BOOKS.findIndex((b) => b.name === x.book);
+    const all = [...byRef.values()].filter((x) => order(x) >= 0)
+      .sort((a, b) => order(a) - order(b) || a.chapter - b.chapter || a.verse - b.verse);
+    if (!all.length) { body.innerHTML = `<div class="hint">${t("notes_empty")}</div>`; return; }
+    body.innerHTML = `<input id="myNotesFind" type="search" class="notes-find" autocomplete="off" placeholder="${escapeHtml(t("notes_find"))}"><div id="myNotesList"></div>`;
+    const plain = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const draw = () => {
+      const q = plain($("#myNotesFind").value.trim());
+      const found = all.filter((x) => !q || plain(`${refLabel(x.book, x.chapter, x.verse)} ${x.text}`).includes(q));
+      $("#myNotesList").innerHTML = found.length ? found.map((x) => `
+        <button type="button" class="note-row${x.color ? " mark-" + x.color : ""}" data-at="${all.indexOf(x)}">
+          <strong>${escapeHtml(refLabel(x.book, x.chapter, x.verse))}</strong>
+          <span>${x.text ? escapeHtml(x.text) : t("notes_marked")}</span>
+        </button>`).join("") : `<div class="hint">${t("notes_none")}</div>`;
+    };
+    $("#myNotesFind").addEventListener("input", draw);
+    $("#myNotesList").addEventListener("click", (ev) => {
+      const row = ev.target.closest("[data-at]");
+      if (!row) return;
+      const x = all[Number(row.dataset.at)];
+      state.book = bookByName(x.book); state.chapter = x.chapter; state.verseFocus = x.verse;
+      setReturnContext({ mode: null, sheet: "journal", label: t("journal_mode_notes") });
+      setView("read");
+    });
+    draw();
+  }
+
   function renderJournalView() {
+    renderBackupNudge();
     $$("#journalModeToggle button").forEach((b) => b.classList.toggle("active", b.dataset.jmode === state.journalMode));
     if (state.journalMode === "prayer") renderPrayerJournal();
     else if (state.journalMode === "plan") renderPlanView();
     else if (state.journalMode === "memory") renderMemoryView();
+    else if (state.journalMode === "notes") renderMyNotes();
     else if (state.journalMode === "outline") {
       if (state.outlineEditingId) renderOutlineEditor();
       else renderOutlineListView();
@@ -7058,6 +7259,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    localStorage.setItem("berea.backupAt", String(Date.now()));
     return data;
   }
 
@@ -7262,7 +7464,8 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       <p>Nothing needs setting up to read. Tap the reference at the top to jump to any book and chapter, and use the dropdown beside it to switch translation.</p>
       <p><strong>Getting around:</strong> the bottom bar holds the five places you'll use daily — Read, Compare, Search, Study and Journal. Downloads, this guide, apologetics and backups live here in <em>☰ Berea</em> at the top left.</p>
       <p><strong>First thing worth doing:</strong> under <em>Translations</em> below, download KJV or WEB. That makes the whole Bible available with no connection and switches on full-text search. Other translations load as you read and cache themselves.</p>
-      <p><strong>Add it to your home screen</strong> (Share → Add to Home Screen on iPhone) and it opens like an app, full screen.</p>` },
+      <p><strong>Add it to your home screen</strong> (Share → Add to Home Screen on iPhone) and it opens like an app, full screen.</p>
+      <p><strong>No signal?</strong> After you've opened Berea once with a connection, it opens without one, with every Bible and study file you've downloaded. When a newer version is waiting, a bar offers <em>Update</em>.</p>` },
 
     { id: "h-read", title: "Reading and marking up", body: `
       <p><strong>Tap any verse</strong> to open its menu. From there you can:</p>
@@ -7311,7 +7514,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
 
     { id: "h-tabs", title: "Tabs — the heart of it", body: `
       <p>A <strong>tab</strong> holds a set of passages and shows them side by side. That's what makes connections visible: put Matthew 27:46 next to Psalm 22:1 and you can see Jesus quoting the psalm from the cross. Two tabs come pre-made as examples.</p>
-      <p>Tabs live in the strip above the bottom bar. Tap one to open it, <strong>+ tab</strong> to make one from the current chapter, or × to remove it.</p>
+      <p>Tabs live in the strip above the bottom bar. Tap one to open it, <strong>+ tab</strong> to make one, or × to remove it. <strong>+ tab</strong> offers the chapter you're reading, or a ready-made set that puts an Old Testament passage beside the places the New Testament quotes it.</p>
       <p>Inside an open tab, <strong>+ Add a cross-reference passage</strong> takes a reference in plain form — "Romans 8:38-39", "ps 22", "1 cor 13:4-7" all work.</p>` },
 
     { id: "h-search", title: "Search — verses, tabs, and topics", body: `
@@ -7331,10 +7534,11 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       <p><strong>Sharing an outline</strong> — open it under Journal › Outlines while in a session and tap <em>Share with study group</em>; it appears in everyone's own Outlines list. Sharing again after further edits updates their copy.</p>
       <p>Once it's shared, the <strong>leader</strong> gets a presenting bar (▶ Start presenting, then ‹ Prev / Next ›) at the top of that outline. Stepping through it highlights the current block and moves everyone whose <em>Follow along</em> is switched on straight to it — the same toggle that follows Bible chapters already uses, so one switch covers both.</p>
       <p>Everyone connects directly to everyone else, so the session keeps going even if the person who started it closes their tab. Reopening the same link rejoins. A dropped connection also recovers on its own — a brief blip reconnects quietly, and if that doesn't work in time, the app rejoins fresh using the room code, which finds whoever's currently leading even if that changed while you were gone. After a longer drop, like a tunnel or a locked phone, it keeps trying for half an hour and picks up as soon as your signal returns or you reopen the app.</p>
+      <p><strong>If joining doesn't work,</strong> the Study page says why. <em>No study is open with that code</em> means the code is wrong or the leader doesn't have Berea open. <em>Couldn't connect to the leader's phone</em> happens on some mobile networks: put both phones on the same Wi-Fi and tap <em>Try again</em>.</p>
       <p>When you leave, if the group covered any ground, you'll get a <strong>recap</strong> \u2014 passages visited and tabs pinned during the session, ready to copy and share. It's yours alone; each person's recap reflects what they had open, and it's never sent to anyone automatically.</p>` },
 
     { id: "h-journal", title: "Journal \u2014 prayer and your own work", body: `
-      <p>The <strong>Journal</strong> tab is for what you bring rather than what you read. It has four parts, switched with the strip at the top: <em>Prayer</em>, <em>Plan</em>, <em>Memory</em>, and <em>Outlines</em>.</p>
+      <p>The <strong>Journal</strong> tab is for what you bring rather than what you read. It has five parts, switched with the strip at the top: <em>Prayer</em>, <em>Plan</em>, <em>Memory</em>, <em>Outlines</em>, and <em>Notes</em>, where every note and highlight you've made is listed and searchable. Tap one to go to its verse.</p>
       <p><strong>Prayer</strong> \u2014 add a request in a line of text. Tap it to add detail, note that you prayed for it, set a category, or mark it answered. Requests you haven't prayed for in a while drift to the top, so nothing quietly falls off the list. Answered prayers get their own section with how long you carried each one, plus room to write down what happened \u2014 it's genuinely easy to forget what's already been answered. <em>Pray now</em> runs a simple timer and logs the minutes. There are no streaks or targets here on purpose: streaks suit a daily habit, but attached to prayer they'd turn it into score-keeping, and a broken streak becomes guilt about praying.</p>
       <p><strong>Plan</strong> \u2014 pick a reading plan (Whole Bible in a year, New Testament in 90 days, the Gospels in a month, and others) and it shows you today's assignment, one tap from the reading itself. This is where streaks belong \u2014 a daily-habit goal is exactly what they're for.</p>
       <p><strong>Memory</strong> \u2014 verses you've chosen to memorize (add one from any verse's menu while reading) come up for review on a spaced schedule: sooner after you add them, further apart each time you get one right. Practice shows the verse with a growing share of words blanked out as you review it more.</p>
@@ -7360,7 +7564,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       <p>Save any of them as a tab to have the verses side by side while you think it through.</p>` },
 
     { id: "h-backup", title: "Backing up your work", body: `
-      <p>Your tabs, highlights, notes, and prayer journal live <strong>only in this browser</strong>. Clearing site data or switching devices loses them, so save a backup file from <em>Backup &amp; restore</em> below now and then.</p>
+      <p>Your tabs, highlights, notes, and prayer journal live <strong>only in this browser</strong>. Clearing site data or switching devices loses them, so save a backup file from <em>Backup &amp; restore</em> below now and then. If you've written something and haven't saved one for a while, Journal reminds you.</p>
       <p>Restoring <strong>merges</strong> rather than replaces — it won't wipe work already on the device. Where both have something for the same verse, the file being restored wins.</p>
       <p>Backups deliberately leave out downloaded scripture, dictionaries, and cross-references, since those are large and easy to download again.</p>` },
 
@@ -7521,6 +7725,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     reconnecting: false,       // true while automatic recovery is in progress
     reconnectAttempts: 0,      // attempts made against the current outage
     waiting: null,             // { code, wasHost, since } while the quick retries have run out
+    problem: null,             // { kind: "nostudy" | "service" | "blocked", code } — why joining didn't work
   };
 
   // Destroying a peer ourselves (as part of OUR OWN reconnection logic, or
@@ -7631,6 +7836,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
 
   function meshAddConnection(conn) {
     mesh.connections.set(conn.peer, conn);
+    mesh.problem = null;
     conn.on("data", (msg) => handleMeshMessage(conn, msg));
     conn.on("close", () => meshRemoveConnection(conn.peer));
     conn.on("error", () => meshRemoveConnection(conn.peer));
@@ -7848,15 +8054,17 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     }, 700 + Math.random() * 900);
   }
 
-  function initPeer(id) {
+  function initPeer(id, patience) {
     return new Promise((resolve, reject) => {
       // Called with zero arguments (not just id === undefined) when no
       // fixed id is wanted, in case PeerJS ever checks arguments.length
       // rather than the value -- removes any ambiguity either way.
       const p = id ? new Peer(id) : new Peer();
       let settled = false;
-      p.on("open", (realId) => { if (!settled) { settled = true; resolve({ peer: p, id: realId }); } });
-      p.on("error", (err) => { if (!settled) { settled = true; reject(err); } });
+      // A stalled network can leave PeerJS saying nothing at all, so stop waiting.
+      const gaveUp = setTimeout(() => { if (!settled) { settled = true; destroyPeerQuietly(p); reject(new Error("no answer")); } }, patience || 20000);
+      p.on("open", (realId) => { if (!settled) { settled = true; clearTimeout(gaveUp); resolve({ peer: p, id: realId }); } });
+      p.on("error", (err) => { if (!settled) { settled = true; clearTimeout(gaveUp); reject(err); } });
     });
   }
 
@@ -8010,7 +8218,8 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
   }
 
   async function startStudy() {
-    if (typeof Peer === "undefined") { toast("Study sessions need an internet connection."); return; }
+    if (typeof Peer === "undefined") { toast(t("study_no_files")); return; }
+    mesh.problem = null;
     const name = getMyName();
     const code = makeRoomCode();
     mesh.waiting = null;
@@ -8025,15 +8234,17 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       renderStudyView();
       toast("Study started");
     } catch (e) {
-      toast("Couldn't start a study session — check your connection and try again.");
+      mesh.roomCode = null;
+      mesh.problem = { kind: "service", code: "" };
+      renderStudyView();
     }
   }
 
   async function joinStudy(codeRaw, opts) {
     opts = opts || {};
-    if (typeof Peer === "undefined") { if (!opts.silent) toast("Study sessions need an internet connection."); return; }
+    if (typeof Peer === "undefined") { if (!opts.silent) toast(t("study_no_files")); return; }
     const code = (codeRaw || "").trim().toUpperCase();
-    if (code.length < 4) { if (!opts.silent) toast("Enter the study's 6-letter code."); return; }
+    if (code.length < 4) { if (!opts.silent) toast(t("study_bad_code")); return; }
     const name = getMyName();
     if (!opts.isReconnect) mesh.waiting = null;
     mesh.roomCode = code; mesh.myName = name;
@@ -8042,7 +8253,8 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     // blank screen while this resolves. Suppressed for a silent (automatic
     // reconnection) attempt, which has its own "Reconnecting..." status.
     if (!opts.silent) {
-      mesh.joinStatus = `Joining ${code}\u2026`;
+      mesh.problem = null;
+      mesh.joinStatus = msg("study_joining", { code });
       renderStudyView();
     }
     try {
@@ -8052,29 +8264,38 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       wirePeerEvents();
       const hostId = hostPeerId(code);
       mesh.leaderId = hostId; // provisional, refined once a roster reply arrives
-      const conn = peer.connect(hostId);
       let responded = false;
+      // Someone joining by code or link is told what went wrong. A phone that is already
+      // in the study and reconnecting just keeps trying.
+      const visible = !opts.silent && !opts.isReconnect;
+      peer.on("error", (err) => {
+        // The meeting service has nobody under this code.
+        if (visible && !responded && mesh.peer === peer && err && err.type === "peer-unavailable" && String(err.message).includes(hostId)) noSuchStudy(code);
+      });
+      const conn = peer.connect(hostId);
+      const cantConnect = () => {
+        if (!visible || responded || mesh.peer !== peer || mesh.connections.size) return;
+        mesh.problem = { kind: "blocked", code };
+        renderStudyView();
+      };
       conn.on("open", () => {
         responded = true;
         meshAddConnection(conn);
         conn.send({ t: "hello", id: mesh.myId, name: mesh.myName });
         if (opts.onReconnected) opts.onReconnected();
       });
-      conn.on("error", () => {
-        if (responded) return;
-        if (opts.silent) return; // the watchdog below covers this path instead
-        toast("Couldn't find that study — check the code and try again.");
-      });
+      conn.on("error", cantConnect); // the watchdog below covers reconnecting
+
       // If the handshake with the host never completes, say so plainly
       // instead of leaving an empty roster with no explanation -- a silent
       // stall here is exactly what "nothing on the guest's screen" looks
       // like from the outside. A reconnection attempt gets its own
-      // callback here instead of the plain toast, so it can fall through
+      // callback here instead of the message, so it can fall through
       // to reclaiming the host role when that's the right next step.
       setTimeout(() => {
-        if (mesh.active && mesh.roomCode === code && mesh.connections.size === 0) {
+        if (mesh.active && mesh.peer === peer && mesh.roomCode === code && mesh.connections.size === 0) {
           if (opts.onNoResponse) opts.onNoResponse();
-          else toast("Still trying to reach the study — check both devices have a connection.");
+          else cantConnect();
         }
       }, opts.watchdogMs || 12000);
       location.hash = "study=" + code;
@@ -8082,9 +8303,26 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       renderStudyView();
     } catch (e) {
       mesh.joinStatus = null;
-      if (!opts.silent) toast("Couldn't join the study — check your connection and try again.");
-      else if (opts.onNoResponse) opts.onNoResponse();
+      if (!opts.silent) {
+        mesh.roomCode = null;
+        mesh.problem = { kind: "service", code };
+        renderStudyView();
+      } else if (opts.onNoResponse) opts.onNoResponse();
     }
+  }
+
+  // Drops a half-made connection without the recap or "leave this study?".
+  function dropJoin() {
+    destroyPeerQuietly(mesh.peer);
+    mesh.active = false; mesh.peer = null; mesh.roomCode = null; mesh.leaderId = null;
+    mesh.connections.clear(); mesh.roster.clear();
+    sessionLog.startedAt = null;
+  }
+  function noSuchStudy(code) {
+    dropJoin();
+    history.replaceState(null, "", location.pathname + location.search);
+    mesh.problem = { kind: "nostudy", code };
+    renderStudyView();
   }
 
   function leaveStudy() {
@@ -8100,7 +8338,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     mesh.connections.clear(); mesh.roster.clear();
     mesh.leaderId = null; mesh.isLeader = false; mesh.isHost = false;
     mesh.shareMarkup = false; // never carries over into the next session
-    mesh.pendingAutoJoinCode = null; mesh.joinStatus = null; mesh.waiting = null;
+    mesh.pendingAutoJoinCode = null; mesh.joinStatus = null; mesh.waiting = null; mesh.problem = null;
     mesh.reconnecting = false; mesh.reconnectAttempts = 0; // leaving on purpose is not an outage to recover from
     reconnectingPeers.clear();
     outlinePresentBlockId = null; // presentation only makes sense mid-session
@@ -8158,6 +8396,17 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
   function renderStudyView() {
     const wrap = $("#studyBody");
     if (!wrap) return;
+    const problem = mesh.problem;
+    const trouble = (title, hint) => `<div class="hint study-problem" role="status"><strong>${escapeHtml(title)}</strong><br>${escapeHtml(hint)}</div>`;
+    if (problem && problem.kind === "blocked" && mesh.active && !mesh.connections.size) {
+      wrap.innerHTML = `${trouble(t("study_blocked"), t("study_blocked_hint"))}
+        <div class="hint"><strong>${t("room_code")}: ${escapeHtml(problem.code)}</strong></div>
+        <button class="dl" id="retryJoinBtn" style="width:100%;margin-bottom:10px">${t("try_again")}</button>
+        <button class="leave-btn" id="leaveStudyBtn">${t("leave_study")}</button>`;
+      $("#retryJoinBtn").addEventListener("click", () => { dropJoin(); joinStudy(problem.code); });
+      $("#leaveStudyBtn").addEventListener("click", leaveStudy);
+      return;
+    }
     if (mesh.waiting) {
       wrap.innerHTML = `<div class="hint"><strong>${t("study_lost")}</strong><br>${t("study_lost_hint")}</div>
         <button class="dl" id="rejoinNowBtn" style="width:100%;margin-bottom:10px">${t("study_rejoin_now")}</button>
@@ -8192,12 +8441,16 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
         return;
       }
       const knownName = localStorage.getItem("berea.name");
+      const failed = !problem || problem.kind === "blocked" ? ""
+        : problem.kind === "service" ? trouble(t("study_no_service"), t("study_no_service_hint"))
+        : trouble(msg("study_no_code", { code: problem.code }), t("study_no_code_hint"));
       wrap.innerHTML = `
+        ${failed}
         <div class="hint">${t("study_intro_hint")}</div>
         <button class="dl" id="startStudyBtn" style="width:100%;margin-bottom:18px">${t("start_study")}</button>
         <div class="testament-label">${t("have_code")}</div>
         <div style="display:flex;gap:8px;margin-bottom:18px">
-          <input id="joinCodeInput" class="code-input" type="text" placeholder="${escapeHtml(t("code_placeholder"))}" maxlength="6">
+          <input id="joinCodeInput" class="code-input" type="text" placeholder="${escapeHtml(t("code_placeholder"))}" value="${escapeHtml((problem && problem.code) || "")}" maxlength="6">
           <button class="dl" id="joinStudyBtn">${t("join")}</button>
         </div>
         ${knownName ? `<div style="font-family:var(--font-ui);font-size:12.5px;color:var(--ink-faint);text-align:center">${t("your_name")}: <strong style="color:var(--ink-soft)">${escapeHtml(knownName)}</strong> \u00b7 <button id="changeNameBtn" style="background:none;border:none;color:var(--cover);font-weight:600;padding:0">${t("change")}</button></div>` : ""}`;
@@ -8651,7 +8904,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     const banner = document.createElement("div");
     banner.className = "hint";
     banner.style.marginBottom = "14px";
-    banner.innerHTML = `<strong>New here?</strong> There's a short guide under Library \u203a How to use Berea \u2014 or just start reading. <button class="link" id="introGo">Show me the guide</button> \u00b7 <button class="link" id="introDismiss">Dismiss</button>`;
+    banner.innerHTML = `<strong>${t("intro_new")}</strong> ${t("intro_text")} <button class="link" id="introGo">${t("intro_show")}</button> \u00b7 <button class="link" id="introDismiss">${t("intro_dismiss")}</button>`;
     const body = $("#readBody");
     body.parentNode.insertBefore(banner, body);
     const close = () => {
@@ -8674,6 +8927,45 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     $("#introDismiss").addEventListener("click", close);
   }
 
+  /* ---- opening with no signal ----
+     sw.js keeps the page, the typefaces and PeerJS on the phone. With signal the page is
+     still fetched fresh, so that copy is what opens without one. "A newer Berea is ready"
+     only shows when the page on screen is older than the one now saved. */
+  function keepOffline() {
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    const sw = navigator.serviceWorker;
+    let next = null, asked = false;
+    function offer(worker) {
+      if (!sw.controller) return; // the first visit: there is nothing older to replace
+      const pipe = new MessageChannel();
+      pipe.port1.onmessage = (ev) => {
+        if (ev.data === APP_VERSION) { worker.postMessage("take-over"); return; }
+        next = worker;
+        $("#updateBar").hidden = false;
+      };
+      worker.postMessage("version", [pipe.port2]);
+    }
+    const watch = (worker) => {
+      if (worker) worker.addEventListener("statechange", () => { if (worker.state === "installed") offer(worker); });
+    };
+    sw.register("sw.js").then((reg) => {
+      if (reg.waiting) offer(reg.waiting);
+      watch(reg.installing);
+      reg.addEventListener("updatefound", () => watch(reg.installing));
+      reg.update().catch(() => {}); // don't wait for the browser to get round to it
+      // An app left open for days never reloads by itself, so look again on the way back.
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch((e) => console.warn("Berea can't be saved for offline use here", e));
+    sw.addEventListener("controllerchange", () => { if (asked) location.reload(); });
+    $("#updateNow").addEventListener("click", () => {
+      if (!next || (mesh.active && !confirm(t("update_in_study")))) return;
+      asked = true;
+      if (next.state === "installed") next.postMessage("take-over");
+      else location.reload();
+    });
+    $("#updateLater").addEventListener("click", () => { $("#updateBar").hidden = true; });
+  }
+
   async function boot() {
     try { await openDB(); }
     catch (e) { toast("This browser doesn't support offline storage — reading will still work online."); }
@@ -8687,6 +8979,11 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     renderTabStrip();
     setView("read");
     maybeShowFirstRunHint();
+    keepOffline();
+    // From the Home Screen, ask the phone not to clear notes and downloads when space runs low.
+    if ((navigator.standalone || matchMedia("(display-mode: standalone)").matches) && navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
     const m = location.hash.match(/study=([A-Za-z0-9]+)/);
     if (m) {
       const code = m[1].toUpperCase();

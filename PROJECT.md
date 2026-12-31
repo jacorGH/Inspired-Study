@@ -6,47 +6,46 @@ For whoever works on Berea next, person or AI. Read this first. The guide for pe
 
 - **Name and repository:** Berea. The app is `berea.html`; the name comes from Acts 17:11.
 - **What it is:** a study Bible for the phone that also works for groups. Free, no account, no server.
-- **Size:** in daily use. Version 2.0, December 28, 2026.
+- **Size:** in daily use. Version 2.2, December 31, 2026.
 - **Feels like:** a printed study Bible, with facing pages, notes at the foot of the page and cross-references in reach.
 - **Modes:** alone, or a live group study over PeerJS where everyone connects to everyone.
 - **Look:** cream pages, burgundy cover, gold lines. Fraunces for titles, Source Serif for scripture, Inter for buttons.
 - **Store-bound:** no.
-- **Different from the usual standards:** one HTML file with no `vendor/` folder and no service worker yet. Step 1 of the plan closes that gap.
+- **Different from the usual standards:** the app stays in one HTML file, because that is what Jacob asked for at the start. `sw.js` and `vendor/` sit beside it so it opens with no signal. No `LICENSE` file yet.
 
 ## The plan
 
 In this order. Each step is one release.
 
-### Step 1 (2.1): opens with no signal, and everyone can join
+### Step 1 (2.1): done December 29, 2026, except one item
 
-1. **Berea opens without a connection.** Today the Bible text stays on the phone, but the page itself still needs the internet to open. Needs a service worker, a `manifest.webmanifest`, fonts and PeerJS as local files, and an "Update ready" button.
-2. **The fallback server for studies.** Without one, some phones on mobile data can't reach each other. Jacob has a server for his games. Its login would be readable in Berea's public file, so **ask him before adding it.** Add `?relay=1` to test it from one phone.
-3. **Say what's wrong.** When the code is right but the phones can't connect, say so and suggest the same Wi-Fi. Today it says "Still trying to reach the study".
-4. **An invite button** that opens the share sheet with the link.
-5. **Ask the phone to keep the data** (`navigator.storage.persist`), and remind about a backup now and then.
-6. **Decide on one file or several.** `berea.html` has 8,700 lines, which is hard work on a phone. Splitting it into `css/` and `js/` files by topic would help. Step 1 adds files anyway, so this is the moment.
+Berea opens with no signal, shows an Update bar, says why a study won't connect, and reminds about backups. The invite button was already there (Share and Copy link on the Study page). The app stays one file.
 
-### Step 2 (2.2): a modern Bible that is free to use
+**Still open: the fallback server for studies.** Without one, some phones on mobile data can't reach each other. Jacob has a server for his games. Its login would be readable in Berea's public file, so **ask him before adding it.** Add `?relay=1` to test it from one phone.
+
+### 2.2: done December 31, 2026
+
+Jacob's new icon (teal B with cross and bookmark), his gold Bible picture at the top of ☰ Berea, 14 ready-made Old Testament in the New tabs (`OT_IN_NT`), and a searchable Notes list in Journal.
+
+### Step 2 (2.3): a modern Bible that is free to use
 
 1. **Add the Berean Standard Bible (BSB).** Modern English, close to the NIV in tone, and public domain (CC0), so it can be downloaded in full. It's on GitHub where Berea already gets its notes: `BibleAquifer/BereanStandardBible`, in USFM, with word links to the Greek and Hebrew (CC BY-SA 4.0, made by machine, so check a sample first). With those links, tapping "he saw" would work in modern English too.
 2. **Look for a chapter-by-chapter reading of it.** The King James recording comes in 127 long files, so it can't start at the chapter on screen. Check the licence before using one.
 3. **NIV and NKJV** can only come through a licensed service. Looked up December 28, 2026: [API.Bible](https://care.api.bible/article/378-comparing-api-bible-plans) has a free plan for non-commercial apps, 5,000 requests a month, with up to 3 copyrighted Bibles. Saved text has to be refreshed every 30 days, the copyright line has to be shown, and it counts which verses are read. Its pages don't say whether NIV and NKJV are on the free plan. **First step is Jacob's:** make a free account and look under Plan. The key would be entered in the app like the AI key, never put in the file.
 
-### Step 3 (2.3): finish the Spanish
+### Step 3 (2.4): finish the Spanish
 
 1. Still in English: the older help pages, the apologetics essays, much of ☰ Berea, the Listen sheet and parts of Journal.
 2. People without a name ("the children of Israel", "the man born blind") are shown in English. Translate the few hundred most common in `tools/phrases.py`.
 3. **Spanish and English line by line**, one under the other, for learning. Both texts are already on the phone.
 4. Tapping words in the Reina-Valera needs a 1909 text with Strong's numbers that is free to reuse. SwordSearcher and Accordance have one, but neither says it may be reused. Ask first.
 
-### Step 4 (2.4): deeper and closer to a printed study Bible
+### Step 4 (2.5): deeper and closer to a printed study Bible
 
 1. **Maps.** 1,051 places already have their position in `people.json`. A simple map could show the places in a chapter with no connection.
-2. **Ready-made tabs for the Old Testament in the New**, like Psalm 22 at the cross. `parallels.json` already holds the pairs.
-3. **"Add to outline"** on study notes, scholars and people, so a lesson can be put together while reading.
-4. **Study pages in a group:** when the leader opens a note or a person, it opens for everyone who follows.
-5. **Search your own notes.**
-6. More "Readers differ here" notes. There are 29.
+2. **"Add to outline"** on study notes, scholars and people, so a lesson can be put together while reading.
+3. **Study pages in a group:** when the leader opens a note or a person, it opens for everyone who follows.
+4. More "Readers differ here" notes. There are 29.
 
 ### Not planned
 
@@ -57,7 +56,11 @@ Accounts, ads, analytics, or anything that needs a server of our own.
 | File | What it is |
 |---|---|
 | `berea.html` | The whole app: styles, page, code |
-| `icon.png` | Home Screen icon |
+| `sw.js` | The copy that opens with no signal. Its `VERSION` must match `APP_VERSION` |
+| `manifest.webmanifest`, `.nojekyll` | Home Screen details; tells GitHub to publish files as they are |
+| `vendor/` | PeerJS 1.5.5 and the three typefaces, with their licences |
+| `icon.png` | Home Screen icon, 180×180 |
+| `art/` | The picture at the top of ☰ Berea |
 | `data/` | Study tables the app reads. Sources and licences in `data/README.md` |
 | `tools/` | Scripts that make `data/`. Only needed to change that data |
 | `tests/` | Checks to run before a release |
@@ -83,6 +86,9 @@ Search for these:
 | Notes under the text | `#notesPane`, `function fillNotesPane` |
 | Study sessions | `const mesh`, `function joinStudy`, `function waitToRejoin` |
 | Database | `DB_VERSION`, `onupgradeneeded` |
+| Opening with no signal, Update bar | `function keepOffline`, `sw.js` |
+| Why a study won't connect | `mesh.problem`, `function noSuchStudy` |
+| Backup reminder | `function renderBackupNudge` |
 
 ## Recipes
 
@@ -95,11 +101,13 @@ Search for these:
 
 **Add a "Readers differ here" note:** add a line to `READERS`: book, chapter, first verse, last verse, kind, English, Spanish. Name who holds which view.
 
+**Add or rename a file the page loads:** add it to `FILES` in `sw.js`, or it won't be there with no signal.
+
 **Add text to the screen:** add the same key to the English and the Spanish block, then use `t("key")` or `msg("key", { name })`. Never name a variable `t` where `t()` is used. Never write `\u00f1` in the HTML part, only in the script part.
 
 **Add a translation:** a new entry in `TRANSLATIONS`. Only texts that are free to redistribute.
 
-**Release:** raise `APP_VERSION`, run `bash tests/run.sh`, look at the pictures it makes, update `README.md`, `HELP` and this file.
+**Release:** raise `APP_VERSION` and `VERSION` in `sw.js` (the check fails if they differ), run `bash tests/run.sh`, look at the pictures it makes, update `README.md`, `HELP` and this file.
 
 ## Decisions, and why
 
@@ -120,11 +128,14 @@ Search for these:
 - "They" in Matthew 21 pointed to Jesus for 119 words, because a role was matched to the nearest name. `tools/logic.py` finds that kind of contradiction.
 - The word for "whose" was dropped ("the children" for "the children of Heth"). `tests/list_answers.js` writes out every answer the app gives. Read it after any change to the wording.
 - Two tests could not fail. Break something on purpose once and see that they notice.
+- `page.waitForFunction` with an `async` function returns at once. Ask again in a loop instead.
+- Several of Jacob's apps share one web address on GitHub Pages. Only ever delete caches that start `berea-app-`.
 - Markdown files here must not contain two opening curly brackets in a row. GitHub Pages tries to run them and the site stops updating.
 
 ## Not tested
 
 - **The Scholars page with the real site.** The test machine can't reach bible.helloao.org. It was tested with stand-in text in the format that site documents.
 - **On a real iPhone:** the page staying shifted up after the keyboard closes, and the strip below the bottom bar. Both have a fix that only an iPhone can confirm.
-- **Studies between real phones over the internet.** Dropping out, getting back in and a new host taking over were tested with two simulated phones.
+- **Studies between real phones over the internet.** Dropping out, getting back in, a new host taking over and the three connection messages were tested with two simulated phones.
+- **Opening with no signal and the Update bar on an iPhone.** Tested in Chromium with a real web server switched off.
 - The tagged King James and the live ASV, BBE, Darby and YLT come from sites the test machine can't reach either. Nothing about them changed.

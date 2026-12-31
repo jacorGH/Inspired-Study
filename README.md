@@ -4,7 +4,20 @@ A study Bible for the phone. Read, mark up, look into the Greek and Hebrew, see 
 
 The name is from Acts 17:11. The Bereans "searched the scriptures daily, whether those things were so."
 
-This is **version 2.0** (December 2026). The number is at the foot of **☰ Berea**.
+This is **version 2.2** (December 2026). The number is at the foot of **☰ Berea**.
+
+## New in 2.2
+
+- **A new icon**, and the gold Bible at the top of **☰ Berea**.
+- **Ready-made tabs:** 14 Old Testament passages beside the places the New Testament quotes them. Tap **+ tab**.
+- **Notes** in Journal lists every note and highlight, with search.
+
+## New in 2.1
+
+- **Opens with no signal.** The page, its typefaces and the study connection now live on your phone.
+- **An Update bar** shows when a newer version is waiting and you still have the old one open.
+- **Studies say what's wrong:** a wrong code, or two phones that can't reach each other.
+- **A backup reminder** in Journal, at most once a month.
 
 ## New in 2.0
 
@@ -27,7 +40,7 @@ This is **version 2.0** (December 2026). The number is at the foot of **☰ Bere
 
 ## Setting it up
 
-1. Put these in the root of your GitHub repository: `berea.html`, `icon.png` (square, 180×180, no transparency) and the `data` folder. `tools`, `tests` and `PROJECT.md` are for working on Berea.
+1. Put these in the root of your GitHub repository: `berea.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, `icon.png` (square, 180×180, no transparency), and the `art`, `data` and `vendor` folders. `tools`, `tests` and `PROJECT.md` are for working on Berea.
 2. On GitHub, open **Settings › Pages** and choose your main branch, root folder.
 3. Open `https://<your-name>.github.io/<repository>/berea.html`.
 4. On iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
@@ -69,6 +82,8 @@ Tap any reference inside a note to read it, set it beside your verse, or open it
 
 **Compare** shows one chapter in two translations, like facing pages. A **tab** holds passages that belong together, such as Matthew 27:46 and Psalm 22:1. Two sit side by side; more become a list. Tap a reference to read it in full, or × to take it out of the tab.
 
+**+ tab** offers the chapter you're reading, or a ready-made set such as Born of a virgin (Isaiah 7:14 beside Matthew 1:22-23).
+
 ### Search
 
 - **Verses:** the text of the Bibles on your phone.
@@ -89,15 +104,15 @@ Tap **Start a Study** and send the link. Whoever opens it is in.
 
 ### Journal
 
-Prayer list and timer, reading plans, memory verses, and an outline builder. **Import from AI** writes a prompt for ChatGPT or Claude and turns the reply into an outline. Verse text always comes from Berea, never from the AI.
+Prayer list and timer, reading plans, memory verses, and an outline builder. **Notes** lists everything you've written or highlighted, in Bible order, with search. **Import from AI** writes a prompt for ChatGPT or Claude and turns the reply into an outline. Verse text always comes from Berea, never from the AI.
 
 ### Without a connection
 
-Everything you downloaded works without a connection: Bibles, dictionaries, notes, people. Two things don't: opening the page itself, and the Scholars you haven't opened before. **☰ Berea › Study library** downloads the study material ahead of time (about 15 MB in three parts).
+Open Berea once with a connection, and after that it opens without one. Everything you downloaded works too: Bibles, dictionaries, notes, people. Scholars you haven't opened before, the King James recording and group studies still need a connection. **☰ Berea › Study library** downloads the study material ahead of time (about 15 MB in three parts).
 
 ### Backup
 
-Your tabs, highlights, notes, prayers, plans, memory verses and outlines are only on your phone. Save a backup now and then under **☰ Berea › Backup & restore**. Restoring adds to what you have. The AI key is never in the file.
+Your tabs, highlights, notes, prayers, plans, memory verses and outlines are only on your phone. Save a backup now and then under **☰ Berea › Backup & restore**. Restoring adds to what you have. The AI key is never in the file. If there's writing on the phone with no recent backup, **Journal** reminds you.
 
 ### Spanish
 
@@ -106,10 +121,12 @@ Your tabs, highlights, notes, prayers, plans, memory verses and outlines are onl
 ## If something goes wrong
 
 - **"The study files weren't found":** the `data` folder isn't next to `berea.html` in the repository.
-- **The old version still shows:** wait ten minutes, close Berea fully and open it again.
+- **The old version still shows:** wait ten minutes, close Berea fully and open it again. If a bar says **A newer Berea is ready**, tap **Update**.
+- **It won't open with no signal:** open it once with a connection, give it a few seconds, then try again.
 - **"GitHub is asking us to slow down":** wait a few minutes and tap **Continue**. It picks up where it stopped.
-- **Someone can't join a study:** check the code, then try the same Wi-Fi. Some mobile networks, offices and schools block direct connections.
+- **Someone can't join a study:** the Study page says why. A wrong code, or the leader not having Berea open, shows as **No study is open with that code**. If the phones can't reach each other, put them on the same Wi-Fi. Some mobile networks, offices and schools block direct connections.
 - **Search finds nothing:** it only searches Bibles on your phone. Download one first.
+- **The old icon still shows:** your iPhone keeps it until you remove Berea from the Home Screen and add it again. Removing it can erase your notes, so save a backup first and check the file is in Files.
 - **The icon is missing:** `icon.png` must be square without transparency. Remove Berea from the Home Screen and add it again.
 - **Your highlights are gone:** Safari cleared its storage. Restore a backup.
 
@@ -132,6 +149,8 @@ Your tabs, highlights, notes, prayers, plans, memory verses and outlines are onl
 | Cross-references | [openbible.info](https://www.openbible.info/labs/cross-references/) | CC BY |
 | Nave's Topical Bible | [BradyStephenson/bible-data](https://github.com/BradyStephenson/bible-data) | CC BY 4.0 |
 | King James recording | [LibriVox, Michael Armenta](https://librivox.org/bible-complete-king-james-version/) | Public domain |
+| Study connections | [PeerJS](https://github.com/peers/peerjs) 1.5.5, in `vendor/` | MIT |
+| Typefaces | Fraunces, Source Serif 4 and Inter, from [Fontsource](https://fontsource.org), in `vendor/fonts/` | SIL Open Font License |
 
 The full credits are in the app under **Where the study material comes from**, and in `data/README.md`. Keep them if you pass Berea on.
 

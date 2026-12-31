@@ -14,7 +14,7 @@ net.peer = `(() => {
     constructor(id) { super(); this.conns = new Map(); this.disconnected = false; this.destroyed = false; this.id = null; this.want = id || 'guest-' + Math.random().toString(36).slice(2, 9); peers.set(this.want, this); setTimeout(() => this.register(), 10); }
     async register() { if (this.destroyed) return; const r = await window.relay(JSON.stringify({ t: 'open', id: this.want }));
       if (r === 'ok') { this.id = this.want; this.disconnected = false; this.emit('open', this.id); } else { const e = new Error(r); e.type = r; this.disconnected = true; this.emit('error', e); if (r === 'unavailable-id') this.destroy(); } }
-    connect(to) { const c = new Conn(this, to, this.want + ':' + (++n)); wire({ t: 'call', from: this.id, to, cid: c.cid }).then((r) => { if (r !== 'ok') { const e = new Error(r); e.type = 'peer-unavailable'; this.emit('error', e); } }); return c; }
+    connect(to) { const c = new Conn(this, to, this.want + ':' + (++n)); wire({ t: 'call', from: this.id, to, cid: c.cid }).then((r) => { if (r !== 'ok') { const e = new Error('Could not connect to peer ' + to); e.type = 'peer-unavailable'; this.emit('error', e); } }); return c; }
     reconnect() { if (this.destroyed) throw new Error('destroyed'); this.register(); }
     disconnect() { if (this.disconnected) return; this.disconnected = true; wire({ t: 'gone', id: this.id }); this.emit('disconnected', this.id); }
     destroy() { if (this.destroyed) return; this.destroyed = true; this.conns.forEach((c) => c.close()); peers.delete(this.want); this.disconnected = true; wire({ t: 'gone', id: this.want }); this.emit('close'); }
@@ -32,6 +32,7 @@ async function relay(ph, raw) {
   if (m.t === 'open') { const at = where.get(m.id); if (at && at !== ph) return 'unavailable-id'; where.set(m.id, ph); return 'ok'; }
   if (m.t === 'gone') { if (where.get(m.id) === ph) where.delete(m.id); return 'ok'; }
   const to = where.get(m.to); if (!to || !online(to)) return 'peer-unavailable';
+  if (ph.walled && m.t === 'call') return 'ok'; // the service knows the leader, but no path opens between the phones
   to.page.evaluate((x) => window.wireIn(x), m).catch(() => {}); return 'ok';
 }
 async function phone(name, hash) {
@@ -75,5 +76,24 @@ async function phone(name, hash) {
   // 3. A dead code is reported in plain words, and leaving stops the retries.
   await guest.lose(); await guest.until(/connection dropped/i, 20000); await guest.page.tap('#stopWaitingBtn'); await guest.page.waitForTimeout(300);
   ok(/Start a Study/i.test(await guest.study()), 'leaving while cut off stops the retries', await guest.study());
+  // 4. Joining says what went wrong.
+  const noRecap = (p) => p.page.evaluate(() => document.querySelector('#recapBackdrop').classList.remove('show'));
+  const join = async (p, c) => { await p.study(); await noRecap(p); await p.page.fill('#joinCodeInput', c); await p.page.tap('#joinStudyBtn'); };
+  guest.cut = false;
+  // Maria was carrying the room. Once she is gone Jacob takes it back.
+  for (let i = 0; i < 150 && where.get('berea-' + code.toLowerCase() + '-host') !== host; i++) await host.page.waitForTimeout(100);
+  ok(where.get('berea-' + code.toLowerCase() + '-host') === host, 'whoever is left carries the room on', [...where.keys()]);
+  await join(guest, 'ZZZZZZ'); const none = await guest.until(/No study is open/i); ok(none && /ZZZZZZ/.test(none) && /leader needs Berea open/i.test(none), 'a wrong code is called a wrong code', await guest.study());
+  ok(await guest.page.locator('#joinCodeInput').inputValue() === 'ZZZZZZ' && !(await guest.page.evaluate(() => location.hash)), 'the code is still there to fix, and the address is clean');
+  await guest.shot('study-no-code');
+  guest.walled = true; await join(guest, code);
+  const wall = await guest.until(/couldn.t connect to the leader/i); ok(wall && /same Wi-Fi/i.test(wall), 'phones that cannot reach each other are told to share Wi-Fi', await guest.study());
+  await guest.shot('study-blocked');
+  guest.walled = false; await guest.page.tap('#retryJoinBtn'); ok(await guest.until(/Jacob/), 'Try again gets in once the way is clear', await guest.study());
+  ok(!/couldn.t connect/i.test(await guest.study()), 'and the warning is gone');
+  await guest.page.on('dialog', (d) => d.accept()); await guest.page.tap('#leaveStudyBtn'); await guest.page.waitForTimeout(400);
+  guest.cut = true; await join(guest, code); ok(await guest.until(/introduces the phones/i), 'no meeting service is said plainly', await guest.study()); guest.cut = false;
+  await guest.page.tap('#bottomnav [data-view="read"]'); await guest.page.evaluate(() => localStorage.setItem('berea.uiLang', 'es')); await guest.page.reload(); await guest.page.waitForSelector('#readBody .verse');
+  await join(guest, 'ZZZZZZ'); ok(await guest.until(/No hay ningún estudio abierto/i), 'and in Spanish', await guest.study());
   await host.done(); await guest.done(); finish();
 })().catch((e) => { console.error(e); finish(); process.exit(1); });

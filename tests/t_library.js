@@ -12,7 +12,8 @@ const { start, ok, finish, net, log } = require('./lib');
   await page.fill('#topicSearchInput', 'zzzz'); await page.waitForSelector('#searchResults .hint'); console.log('nothing found:', await a.text('#searchResults'));
   // ---- packs
   await page.tap('#menuBtn'); await page.waitForSelector('#packCards [data-pack]'); await page.locator('#packCards').scrollIntoViewIfNeeded(); await a.wait(100); await a.shot('library');
-  ok(/Berea 2\.0/.test(await page.locator('#appVersion').innerText()), 'version shown');
+  const release = require('fs').readFileSync(require('./bench').APP + '/berea.html', 'utf8').match(/const APP_VERSION = "([\d.]+)"/)[1];
+  ok((await page.locator('#appVersion').innerText()).includes('Berea ' + release), 'version shown');
   const line = (id) => page.locator('#packline-' + id).innerText(), idle = (id) => page.waitForFunction((x) => { const b = document.querySelector('#packCards [data-pack]'); return (!b || !b.disabled) && !/One moment/.test(document.querySelector('#packline-' + x).textContent); }, id, { timeout: 180000 });
   let t = Date.now(); await page.tap('#packCards [data-pack="core"]'); await idle('core'); await a.wait(300); console.log('core:', await line('core'), ((Date.now() - t) / 1000).toFixed(1) + 's'); ok(/Saved on your phone/.test(await line('core')), 'core saved');
   // GitHub says slow down partway

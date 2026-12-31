@@ -65,5 +65,17 @@ print('unused among prefixed:', sorted(k for k in en if k not in used and k not 
 # t shadowed where t() is called
 for m in re.finditer(r'\((?:t|[^()]*,\s*t|t\s*,[^()]*)\)\s*=>\s*(.{0,400})',js):
     if re.search(r'(?<![\w.])t\("',m.group(1).split('\n')[0]): bad('t() inside an arrow whose parameter is t', js[m.start():m.start()+90])
+# the offline copy: same version, every file there, and everything the page loads is in it
+here=os.path.dirname(os.path.abspath(P)); sw=open(here+'/sw.js',encoding='utf-8').read()
+av=re.search(r'const APP_VERSION = "([\d.]+)"',js).group(1); sv=re.search(r'const VERSION = "([\d.]+)"',sw).group(1)
+if av!=sv: bad('sw.js VERSION is',sv,'but the app is',av)
+kept=re.findall(r'"([^"]+)"',re.search(r'const FILES = \[(.*?)\];',sw,re.S).group(1))
+for f in kept:
+    if not os.path.isfile(here+'/'+f): bad('sw.js keeps a file that is not there', f)
+for f in sorted(set(re.findall(r'(?:src="|url\()((?:vendor|art)/[^")]+)',s))):
+    if f not in kept: bad('the page loads a file sw.js does not keep', f)
+import json; json.load(open(here+'/manifest.webmanifest',encoding='utf-8'))
+node=subprocess.run(['node','--check',here+'/sw.js'],capture_output=True,text=True)
+if node.returncode: bad('sw.js syntax', node.stderr[:300])
 print('OK' if ok else 'NOT OK', len(names),'top-level names', len(en),'strings')
 sys.exit(0 if ok else 1)
