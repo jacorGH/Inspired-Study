@@ -4,7 +4,13 @@ A study Bible for the phone. Read, mark up, look into the Greek and Hebrew, see 
 
 The name is from Acts 17:11. The Bereans "searched the scriptures daily, whether those things were so."
 
-This is **version 2.2** (December 2026). The number is at the foot of **☰ Berea**.
+This is **version 2.3** (December 2026). The number is at the foot of **☰ Berea**.
+
+## New in 2.3
+
+- **Bigger writing boxes** for notes, prayers, answers and outline text, with your phone's spell check.
+- **Check grammar** under each box.
+- You can now change the words of a prayer request after adding it.
 
 ## New in 2.2
 
@@ -105,6 +111,8 @@ Tap **Start a Study** and send the link. Whoever opens it is in.
 ### Journal
 
 Prayer list and timer, reading plans, memory verses, and an outline builder. **Notes** lists everything you've written or highlighted, in Bible order, with search. **Import from AI** writes a prompt for ChatGPT or Claude and turns the reply into an outline. Verse text always comes from Berea, never from the AI.
+
+**Writing boxes** use your phone's spell check and grow as you type. **Check grammar** needs a connection and sends the words in that box to [LanguageTool](https://languagetool.org), a free checking service, so Berea asks first. It can miss things, such as a real word in the wrong place.
 
 ### Without a connection
 

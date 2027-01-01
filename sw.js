@@ -2,7 +2,7 @@
    With signal the page is still fetched fresh. Bible text, study files and your notes
    are not here: the app keeps those itself.
    RELEASE: VERSION must match APP_VERSION in berea.html (tests/check.py looks). */
-const VERSION = "2.2";
+const VERSION = "2.3";
 const CACHE = "berea-app-" + VERSION; // other apps on the same site keep their own caches
 const FILES = [
   "berea.html",

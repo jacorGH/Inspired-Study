@@ -6,7 +6,7 @@ For whoever works on Berea next, person or AI. Read this first. The guide for pe
 
 - **Name and repository:** Berea. The app is `berea.html`; the name comes from Acts 17:11.
 - **What it is:** a study Bible for the phone that also works for groups. Free, no account, no server.
-- **Size:** in daily use. Version 2.2, December 31, 2026.
+- **Size:** in daily use. Version 2.3, December 31, 2026.
 - **Feels like:** a printed study Bible, with facing pages, notes at the foot of the page and cross-references in reach.
 - **Modes:** alone, or a live group study over PeerJS where everyone connects to everyone.
 - **Look:** cream pages, burgundy cover, gold lines. Fraunces for titles, Source Serif for scripture, Inter for buttons.
@@ -27,20 +27,24 @@ Berea opens with no signal, shows an Update bar, says why a study won't connect,
 
 Jacob's new icon (teal B with cross and bookmark), his gold Bible picture at the top of ☰ Berea, 14 ready-made Old Testament in the New tabs (`OT_IN_NT`), and a searchable Notes list in Journal.
 
-### Step 2 (2.3): a modern Bible that is free to use
+### 2.3: done December 31, 2026
+
+Bigger writing boxes with spell check (`setupWriting`), a **Check grammar** button (`checkGrammar`, LanguageTool's free public service: only on a tap, asks the first time, must keep the visible link, about 20 checks a minute, no guarantees), a big box in place of the one-line pop-ups for outline text and answers (`askText`), and prayer requests can be reworded. iOS 27 also proofreads as you type on Apple Intelligence iPhones.
+
+### Step 2 (2.4): a modern Bible that is free to use
 
 1. **Add the Berean Standard Bible (BSB).** Modern English, close to the NIV in tone, and public domain (CC0), so it can be downloaded in full. It's on GitHub where Berea already gets its notes: `BibleAquifer/BereanStandardBible`, in USFM, with word links to the Greek and Hebrew (CC BY-SA 4.0, made by machine, so check a sample first). With those links, tapping "he saw" would work in modern English too.
 2. **Look for a chapter-by-chapter reading of it.** The King James recording comes in 127 long files, so it can't start at the chapter on screen. Check the licence before using one.
 3. **NIV and NKJV** can only come through a licensed service. Looked up December 28, 2026: [API.Bible](https://care.api.bible/article/378-comparing-api-bible-plans) has a free plan for non-commercial apps, 5,000 requests a month, with up to 3 copyrighted Bibles. Saved text has to be refreshed every 30 days, the copyright line has to be shown, and it counts which verses are read. Its pages don't say whether NIV and NKJV are on the free plan. **First step is Jacob's:** make a free account and look under Plan. The key would be entered in the app like the AI key, never put in the file.
 
-### Step 3 (2.4): finish the Spanish
+### Step 3 (2.5): finish the Spanish
 
 1. Still in English: the older help pages, the apologetics essays, much of ☰ Berea, the Listen sheet and parts of Journal.
 2. People without a name ("the children of Israel", "the man born blind") are shown in English. Translate the few hundred most common in `tools/phrases.py`.
 3. **Spanish and English line by line**, one under the other, for learning. Both texts are already on the phone.
 4. Tapping words in the Reina-Valera needs a 1909 text with Strong's numbers that is free to reuse. SwordSearcher and Accordance have one, but neither says it may be reused. Ask first.
 
-### Step 4 (2.5): deeper and closer to a printed study Bible
+### Step 4 (2.6): deeper and closer to a printed study Bible
 
 1. **Maps.** 1,051 places already have their position in `people.json`. A simple map could show the places in a chapter with no connection.
 2. **"Add to outline"** on study notes, scholars and people, so a lesson can be put together while reading.
@@ -89,6 +93,7 @@ Search for these:
 | Opening with no signal, Update bar | `function keepOffline`, `sw.js` |
 | Why a study won't connect | `mesh.problem`, `function noSuchStudy` |
 | Backup reminder | `function renderBackupNudge` |
+| Writing boxes, grammar | `function setupWriting`, `GRAMMAR_API` |
 
 ## Recipes
 
@@ -116,6 +121,7 @@ Search for these:
 - **The King James for tapping words**, because it is the free text with a number on nearly every word.
 - **Study files load when first opened** and then stay on the phone. All of it is about 15 MB.
 - **Only free texts.** Every source is public domain, CC BY or CC BY-SA. A word-linked King James under the GPL was used to check the answers and is not included.
+- **Grammar checking sends text away only when asked.** Prayers are private, so nothing is sent while typing.
 - **No IP addresses are stored.** The room code is enough to get back into a study.
 
 ## Mistakes already made
@@ -134,6 +140,7 @@ Search for these:
 
 ## Not tested
 
+- **The real LanguageTool service.** The test machine can't reach it, so a stand-in answers in the documented format.
 - **The Scholars page with the real site.** The test machine can't reach bible.helloao.org. It was tested with stand-in text in the format that site documents.
 - **On a real iPhone:** the page staying shifted up after the keyboard closes, and the strip below the bottom bar. Both have a fix that only an iPhone can confirm.
 - **Studies between real phones over the internet.** Dropping out, getting back in, a new host taking over and the three connection messages were tested with two simulated phones.

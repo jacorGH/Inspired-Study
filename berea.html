@@ -700,6 +700,30 @@
     background: var(--page-dim); color: var(--ink); resize: vertical; box-sizing: border-box;
   }
   #aiPasteInput { background: var(--panel); font-size: 13px; }
+  .writing {
+    width: 100%; box-sizing: border-box; display: block; font-family: var(--font-ui); font-size: 17px; line-height: 1.45;
+    padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink);
+    min-height: 112px; max-height: 40vh; resize: none; overflow-y: auto;
+  }
+  .write-tools { display: flex; justify-content: flex-end; margin: 6px 0 2px; }
+  .write-tools button {
+    min-height: 44px; padding: 0 14px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 600;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--cover);
+  }
+  .grammar { font-family: var(--font-ui); font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+  .grammar:not(:empty) { margin-bottom: 10px; }
+  .grammar-item { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 10px 12px; margin-bottom: 8px; }
+  .grammar-item s { color: var(--ink-faint); }
+  .grammar-fix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .grammar-fix button {
+    min-height: 44px; min-width: 44px; padding: 0 14px; font-family: var(--font-ui); font-size: 15px; font-weight: 600;
+    border: none; border-radius: 9px; background: var(--cover); color: var(--cover-text);
+  }
+  .grammar a { color: var(--cover); display: inline-block; padding: 12px 0; }
+  #writerBackdrop { align-items: flex-start; z-index: 70; }
+  #writerBackdrop .sheet { border-radius: 0 0 18px 18px; max-height: 92vh; overflow-y: auto; padding-top: calc(16px + env(safe-area-inset-top)); }
+  #writerTitle { margin-bottom: 10px; }
+  .prayer-row .trcard-name { white-space: pre-wrap; }
   .ai-suggestion {
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
     display: flex; gap: 10px; align-items: flex-start;
@@ -1160,7 +1184,7 @@
     <div class="sheet-ref" id="vsRef"></div>
     <div class="sheet-text" id="vsText"></div>
     <div class="swatches" id="vsSwatches"></div>
-    <textarea id="vsNoteInput" class="ai-textarea" style="height:76px" placeholder="Your note on this verse…"></textarea>
+    <textarea id="vsNoteInput" class="writing" placeholder="Your note on this verse…"></textarea>
     <div id="vsNoteStatus" style="font-family:var(--font-ui);font-size:11.5px;color:var(--ink-faint);margin:4px 0 12px;min-height:14px"></div>
     <div class="sheet-actions" id="vsActions"></div>
   </div>
@@ -1321,15 +1345,28 @@
   </div>
 </div>
 
+<!-- A big box for anything longer than a few words -->
+<div id="writerBackdrop" class="sheet-backdrop">
+  <div class="sheet">
+    <div class="sheet-ref" id="writerTitle"></div>
+    <textarea id="writerInput" class="writing"></textarea>
+    <div class="sheet-actions" style="margin-top:8px">
+      <button class="primary" id="writerSave" data-i18n="save">Save</button>
+      <button class="ghost" id="writerCancel" data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <!-- Prayer request detail -->
 <div id="prayerSheetBackdrop" class="sheet-backdrop">
   <div class="sheet wide-sheet">
     <div class="sheet-ref" id="prayerSheetTitle"></div>
     <div class="sheet-text" id="prayerSheetMeta"></div>
-    <textarea id="prayerSheetDetail" class="ai-textarea" style="height:80px" placeholder="Any detail you want to remember…"></textarea>
+    <textarea id="prayerSheetRequest" class="writing" aria-label="Prayer request"></textarea>
+    <textarea id="prayerSheetDetail" class="writing" placeholder="Any detail you want to remember…"></textarea>
     <div id="prayerAnswerWrap" style="display:none;margin-top:12px">
       <div class="testament-label" style="margin-top:0">How it was answered</div>
-      <textarea id="prayerSheetAnswer" class="ai-textarea" style="height:80px" placeholder="What happened?"></textarea>
+      <textarea id="prayerSheetAnswer" class="writing" placeholder="What happened?"></textarea>
     </div>
     <div class="sheet-actions" style="margin-top:14px">
       <button class="primary" id="prayerMarkPrayed">Prayed for this today</button>
@@ -3759,9 +3796,10 @@
     $("#vsText").textContent = text;
     $("#vsNoteInput").placeholder = t("vs_note_placeholder");
     $("#vsNoteInput").value = "";
+    $("#vsNoteInput").clearGrammar();
     $("#vsNoteStatus").textContent = "";
     // Don't write over something typed while the saved note was still being read.
-    getNote(noteRef).then((existing) => { if (!$("#vsNoteInput").value) $("#vsNoteInput").value = existing || ""; });
+    getNote(noteRef).then((existing) => { if (!$("#vsNoteInput").value) $("#vsNoteInput").value = existing || ""; growWriting($("#vsNoteInput")); });
     getHighlight(`${bookName}|${chapter}|${verse}`).then((current) => {
       $("#vsSwatches").innerHTML = HL_CYCLE.map((c) => {
         const cls = c ? "swatch hl-" + c : "swatch none";
@@ -3899,12 +3937,18 @@
      Bump DATA_VERSION whenever a file in data/ changes, or phones keep the
      copy they already have.
   ===================================================================== */
-  const APP_VERSION = "2.2";
+  const APP_VERSION = "2.3";
   const DATA_VERSION = 1;
 
   Object.assign(STRINGS.en, {
     backup_nudge: "Your notes and prayers are kept only on this phone. Save a backup now and then.",
     backup_nudge_save: "Save backup", backup_saved: "Backup saved", backup_failed: "Couldn't save the backup.",
+    grammar_check: "Check grammar", grammar_checking: "Checking\u2026", grammar_empty: "Write something first.",
+    grammar_clean: "No mistakes found.", grammar_offline: "Couldn't reach the grammar checker. Check your connection and try again. Your text is still here.",
+    grammar_busy: "The grammar checker is busy. Try again in a minute.", grammar_remove: "Remove it", grammar_by: "Checked by LanguageTool",
+    grammar_ask: "To check grammar, Berea sends the words in this box to LanguageTool.org. Send them now, and whenever you tap Check grammar?",
+    write_heading: "Heading", write_text: "Text", write_point: "Point", write_question: "Discussion question",
+    write_answer: "Answer or notes", write_answer_edit: "Answer or notes (empty removes it)", write_edit: "Edit text",
     journal_mode_notes: "Notes", notes_find: "Search your notes\u2026", notes_marked: "Highlighted",
     notes_empty: "Nothing here yet. Tap a verse while reading to write a note or highlight it.", notes_none: "No note or highlight matches.",
     tab_new: "New tab", tab_this_chapter: "This chapter ({ref})", tab_ready: "Old Testament in the New",
@@ -4001,6 +4045,12 @@
   Object.assign(STRINGS.es, {
     backup_nudge: "Tus notas y oraciones se guardan solo en este tel\u00e9fono. Guarda una copia de vez en cuando.",
     backup_nudge_save: "Guardar copia", backup_saved: "Copia guardada", backup_failed: "No se pudo guardar la copia.",
+    grammar_check: "Revisar gram\u00e1tica", grammar_checking: "Revisando\u2026", grammar_empty: "Primero escribe algo.",
+    grammar_clean: "No se encontraron errores.", grammar_offline: "No se pudo conectar con el corrector. Revisa tu conexi\u00f3n e int\u00e9ntalo otra vez. Tu texto sigue aqu\u00ed.",
+    grammar_busy: "El corrector est\u00e1 ocupado. Int\u00e9ntalo en un minuto.", grammar_remove: "Quitarlo", grammar_by: "Revisado por LanguageTool",
+    grammar_ask: "Para revisar la gram\u00e1tica, Berea env\u00eda las palabras de este cuadro a LanguageTool.org. \u00bfEnviarlas ahora, y cada vez que toques Revisar gram\u00e1tica?",
+    write_heading: "T\u00edtulo", write_text: "Texto", write_point: "Punto", write_question: "Pregunta para conversar",
+    write_answer: "Respuesta o notas", write_answer_edit: "Respuesta o notas (vac\u00edo la borra)", write_edit: "Editar texto",
     journal_mode_notes: "Notas", notes_find: "Busca en tus notas\u2026", notes_marked: "Resaltado",
     notes_empty: "Todav\u00eda no hay nada. Toca un vers\u00edculo al leer para escribir una nota o resaltarlo.", notes_none: "Ninguna nota o resaltado coincide.",
     tab_new: "Pesta\u00f1a nueva", tab_this_chapter: "Este cap\u00edtulo ({ref})", tab_ready: "El Antiguo Testamento en el Nuevo",
@@ -6070,7 +6120,8 @@
   function openPrayerSheet(rec) {
     currentPrayer = rec;
     const answered = rec.status === "answered";
-    $("#prayerSheetTitle").textContent = rec.title;
+    $("#prayerSheetTitle").textContent = "Prayer request";
+    $("#prayerSheetRequest").value = rec.title;
     $("#prayerSheetMeta").textContent =
       `${rec.category || "Other"} \u00b7 added ${relativeDay(rec.createdAt)}` +
       (answered ? ` \u00b7 answered ${relativeDay(rec.answeredAt)}`
@@ -6082,18 +6133,119 @@
     $("#prayerMarkPrayed").style.display = answered ? "none" : "block";
     $("#prayerMarkAnswered").textContent = answered ? "Move back to active" : "Mark as answered \u2728";
     $("#prayerSheetBackdrop").classList.add("show");
+    ["#prayerSheetRequest", "#prayerSheetDetail", "#prayerSheetAnswer"].forEach((id) => { $(id).clearGrammar(); growWriting($(id)); });
+  }
+  // Copies what is in the sheet onto the request. An emptied request keeps its old words.
+  function readPrayerSheet() {
+    const before = [currentPrayer.title, currentPrayer.detail || "", currentPrayer.answerNote || ""].join("\u0000");
+    currentPrayer.title = $("#prayerSheetRequest").value.trim() || currentPrayer.title;
+    currentPrayer.detail = $("#prayerSheetDetail").value;
+    currentPrayer.answerNote = $("#prayerSheetAnswer").value;
+    return before !== [currentPrayer.title, currentPrayer.detail, currentPrayer.answerNote].join("\u0000");
   }
   function closePrayerSheet() {
-    if (currentPrayer) {
-      const detail = $("#prayerSheetDetail").value;
-      const answer = $("#prayerSheetAnswer").value;
-      if (detail !== (currentPrayer.detail || "") || answer !== (currentPrayer.answerNote || "")) {
-        currentPrayer.detail = detail;
-        currentPrayer.answerNote = answer;
-        putPrayer(currentPrayer).then(renderJournalView);
-      }
-    }
+    if (currentPrayer && readPrayerSheet()) putPrayer(currentPrayer).then(renderJournalView);
     $("#prayerSheetBackdrop").classList.remove("show");
+  }
+
+  /* ---- writing boxes: spell check, growing, and a grammar check ---- */
+  const GRAMMAR_API = "https://api.languagetool.org/v2/check";
+
+  function growWriting(box) {
+    if (!box.offsetParent) return;
+    box.style.height = "auto";
+    box.style.height = (box.scrollHeight + 2) + "px";
+  }
+
+  // Gives a textarea the phone's own spell check, makes it grow, and puts
+  // "Check grammar" under it. Nothing is sent anywhere until that is tapped.
+  function setupWriting(box) {
+    box.setAttribute("spellcheck", "true");
+    box.setAttribute("autocorrect", "on");
+    box.setAttribute("autocapitalize", "sentences");
+    const tools = document.createElement("div");
+    tools.className = "write-tools";
+    tools.innerHTML = `<button type="button" data-i18n="grammar_check">${escapeHtml(t("grammar_check"))}</button>`;
+    const out = document.createElement("div");
+    out.className = "grammar";
+    box.after(tools, out);
+    box.clearGrammar = () => { out.innerHTML = ""; box.grammarAsk = null; };
+    box.addEventListener("input", () => { box.clearGrammar(); growWriting(box); });
+    tools.firstChild.addEventListener("click", () => checkGrammar(box, out));
+  }
+
+  async function checkGrammar(box, out) {
+    const text = box.value;
+    if (!text.trim()) { out.textContent = t("grammar_empty"); return; }
+    if (!localStorage.getItem("berea.grammarOk")) {
+      if (!confirm(t("grammar_ask"))) return;
+      localStorage.setItem("berea.grammarOk", "1");
+    }
+    out.textContent = t("grammar_checking");
+    const ask = box.grammarAsk = {};
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 12000);
+    try {
+      const res = await fetch(GRAMMAR_API, {
+        method: "POST", signal: stop.signal,
+        body: new URLSearchParams({ text, language: "auto", preferredVariants: "en-US" }),
+      });
+      if (!res.ok) throw new Error(res.status === 429 ? "busy" : "down");
+      const found = (await res.json()).matches || [];
+      // The box changed while we were waiting, so the positions are stale.
+      if (box.grammarAsk !== ask || box.value !== text) return;
+      showGrammar(box, out, found.map((m) => ({
+        at: m.offset, was: text.substr(m.offset, m.length), why: m.message,
+        fixes: (m.replacements || []).slice(0, 3).map((r) => r.value),
+      })));
+    } catch (e) {
+      if (box.grammarAsk === ask) out.textContent = t(e.message === "busy" ? "grammar_busy" : "grammar_offline");
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function showGrammar(box, out, items) {
+    const credit = `<a href="https://languagetool.org" target="_blank" rel="noopener">${escapeHtml(t("grammar_by"))}</a>`;
+    if (!items.length) { out.innerHTML = `<div>${escapeHtml(t("grammar_clean"))}</div>${credit}`; return; }
+    out.innerHTML = items.map((m, i) => `
+      <div class="grammar-item">
+        <div><s>${escapeHtml(m.was)}</s> ${escapeHtml(m.why)}</div>
+        <div class="grammar-fix">${m.fixes.map((f, j) =>
+          `<button type="button" data-item="${i}" data-fix="${j}">${escapeHtml(f || t("grammar_remove"))}</button>`).join("")}</div>
+      </div>`).join("") + credit;
+    out.querySelectorAll("[data-fix]").forEach((b) => b.addEventListener("click", () => {
+      const m = items[+b.dataset.item], fix = m.fixes[+b.dataset.fix];
+      if (box.value.substr(m.at, m.was.length) !== m.was) { box.clearGrammar(); return; }
+      box.value = box.value.slice(0, m.at) + fix + box.value.slice(m.at + m.was.length);
+      const moved = fix.length - m.was.length, end = m.at + m.was.length;
+      // Keep the other suggestions, shifted along; drop any that overlapped.
+      const rest = items.filter((x) => x !== m && (x.at >= end || x.at + x.was.length <= m.at))
+        .map((x) => x.at >= end ? Object.assign({}, x, { at: x.at + moved }) : x);
+      growWriting(box);
+      showGrammar(box, out, rest);
+    }));
+  }
+
+  // The big box in place of the browser's one-line prompt. Resolves to the
+  // text, or null if cancelled.
+  let writerDone = null;
+  function askText(title, value) {
+    const box = $("#writerInput");
+    $("#writerTitle").textContent = title;
+    box.value = value || "";
+    box.clearGrammar();
+    $("#writerBackdrop").classList.add("show");
+    growWriting(box);
+    box.focus();
+    return new Promise((done) => { writerDone = done; });
+  }
+  function closeWriter(value) {
+    $("#writerBackdrop").classList.remove("show");
+    $("#writerInput").blur();
+    const done = writerDone;
+    writerDone = null;
+    if (done) done(value);
   }
 
   /* ---- journal view ---- */
@@ -6636,11 +6788,9 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
         text };
       outline.blocks = insertBlock(outline.blocks, afterIndex, block);
     } else {
-      const labels = { heading: "Heading text?", text: "Text? (a theme statement, explanation, or closing thought)",
-        point: "Point text?", question: "Discussion question?" };
-      const t = prompt(labels[type] || "Text?");
-      if (!t) return;
-      outline.blocks = insertBlock(outline.blocks, afterIndex, { id: "b_" + Date.now(), type, text: t });
+      const text = ((await askText(msg("write_" + (["heading", "point", "question"].includes(type) ? type : "text")), "")) || "").trim();
+      if (!text) return;
+      outline.blocks = insertBlock(outline.blocks, afterIndex, { id: "b_" + Date.now(), type, text });
     }
     await saveOutline(outline);
     if (state.outlineEditingId === outline.id) renderOutlineEditor();
@@ -6780,7 +6930,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       btn.addEventListener("click", async (ev) => {
         ev.stopPropagation();
         const i = parseInt(btn.dataset.addAnswer, 10);
-        const a = prompt("Answer or notes for this question?");
+        const a = await askText(msg("write_answer"), "");
         if (!a || !a.trim()) return;
         outline.blocks[i].answer = a.trim();
         await saveOutline(outline); renderOutlineEditor();
@@ -6791,7 +6941,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
         ev.stopPropagation();
         const i = parseInt(el.dataset.editAnswer, 10);
         const b = outline.blocks[i];
-        const a = prompt("Edit the answer / notes (clear the text to remove it):", b.answer);
+        const a = await askText(msg("write_answer_edit"), b.answer);
         if (a === null) return;
         if (!a.trim()) delete b.answer; else b.answer = a.trim();
         await saveOutline(outline); renderOutlineEditor();
@@ -6805,9 +6955,9 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
         if (ev.target.closest(".outline-controls")) return;
         const i = parseInt(el.dataset.edit, 10);
         const b = outline.blocks[i];
-        const t = prompt("Edit text:", b.text);
-        if (!t || t === b.text) return;
-        b.text = t;
+        const text = await askText(msg("write_edit"), b.text);
+        if (!text || !text.trim() || text.trim() === b.text) return;
+        b.text = text.trim();
         await saveOutline(outline); renderOutlineEditor();
       });
     });
@@ -6939,10 +7089,9 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       </div>
 
       <div class="testament-label" style="margin-top:20px">Requests${active.length ? ` (${active.length})` : ""}</div>
-      <form id="prayerAddForm" style="display:flex;gap:8px;margin-bottom:12px">
-        <input id="prayerAddInput" type="text" placeholder="What are you praying for?" autocomplete="off"
-          style="flex:1;font-family:var(--font-ui);font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)">
-        <button class="dl" type="submit">Add</button>
+      <form id="prayerAddForm" style="margin-bottom:12px">
+        <textarea id="prayerAddInput" class="writing" placeholder="What are you praying for?">${escapeHtml(state.prayerDraft || "")}</textarea>
+        <button class="dl" type="submit" style="width:100%;min-height:44px">Add</button>
       </form>
       ${active.length ? active.map((p) => `
         <div class="trcard prayer-row" data-id="${escapeHtml(p.id)}">
@@ -6969,6 +7118,12 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
 
     $("#prayerStartBtn")?.addEventListener("click", startPrayerTimer);
     $("#prayerStopBtn")?.addEventListener("click", stopPrayerTimer);
+    const addBox = $("#prayerAddInput");
+    setupWriting(addBox);
+    addBox.addEventListener("input", () => { state.prayerDraft = addBox.value; });
+    // A suggestion tapped under the box changes it without an "input" event.
+    addBox.nextElementSibling.nextElementSibling.addEventListener("click", () => { state.prayerDraft = addBox.value; });
+    growWriting(addBox);
     $("#prayerAddForm").addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const title = $("#prayerAddInput").value.trim();
@@ -6977,6 +7132,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
         status: "active", createdAt: Date.now(), lastPrayedAt: null, prayedCount: 0,
         answeredAt: null, answerNote: "" });
       $("#prayerAddInput").value = "";
+      state.prayerDraft = "";
       renderPrayerJournal();
     });
     wrap.querySelectorAll(".prayer-row").forEach((row) => {
@@ -7539,12 +7695,13 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
 
     { id: "h-journal", title: "Journal \u2014 prayer and your own work", body: `
       <p>The <strong>Journal</strong> tab is for what you bring rather than what you read. It has five parts, switched with the strip at the top: <em>Prayer</em>, <em>Plan</em>, <em>Memory</em>, <em>Outlines</em>, and <em>Notes</em>, where every note and highlight you've made is listed and searchable. Tap one to go to its verse.</p>
-      <p><strong>Prayer</strong> \u2014 add a request in a line of text. Tap it to add detail, note that you prayed for it, set a category, or mark it answered. Requests you haven't prayed for in a while drift to the top, so nothing quietly falls off the list. Answered prayers get their own section with how long you carried each one, plus room to write down what happened \u2014 it's genuinely easy to forget what's already been answered. <em>Pray now</em> runs a simple timer and logs the minutes. There are no streaks or targets here on purpose: streaks suit a daily habit, but attached to prayer they'd turn it into score-keeping, and a broken streak becomes guilt about praying.</p>
+      <p><strong>Prayer</strong> \u2014 write a request in the box and tap <em>Add</em>. Tap it to change its words, add detail, note that you prayed for it, set a category, or mark it answered. Requests you haven't prayed for in a while drift to the top, so nothing quietly falls off the list. Answered prayers get their own section with how long you carried each one, plus room to write down what happened \u2014 it's genuinely easy to forget what's already been answered. <em>Pray now</em> runs a simple timer and logs the minutes. There are no streaks or targets here on purpose: streaks suit a daily habit, but attached to prayer they'd turn it into score-keeping, and a broken streak becomes guilt about praying.</p>
       <p><strong>Plan</strong> \u2014 pick a reading plan (Whole Bible in a year, New Testament in 90 days, the Gospels in a month, and others) and it shows you today's assignment, one tap from the reading itself. This is where streaks belong \u2014 a daily-habit goal is exactly what they're for.</p>
       <p><strong>Memory</strong> \u2014 verses you've chosen to memorize (add one from any verse's menu while reading) come up for review on a spaced schedule: sooner after you add them, further apart each time you get one right. Practice shows the verse with a growing share of words blanked out as you review it more.</p>
       <p><strong>Outlines</strong> \u2014 build a document mixing headings, plain text, teaching points, discussion questions, and verses, in whatever order you'll actually use it \u2014 teaching, leading a study, or thinking a passage through. Tap a block to edit it, tap <strong>+</strong> on any block to insert a new one right after it (not just at the end), reorder with the arrows, and copy the whole thing as text or JSON when you're ready to use it elsewhere. Discussion questions can carry their own answer or notes \u2014 tap <em>+ Add answer</em> underneath one. During a study session, a <strong>Share with study group</strong> button sends the whole outline to everyone connected; sharing again after further edits updates their copy.</p>
       <p><strong>\u2726 Import from AI</strong> builds a prompt from a topic you give it, or from an existing outline you already have (paste one in from ChatGPT or anywhere else) \u2014 copy the prompt into any AI, paste its JSON reply back, and it becomes a real outline you can keep editing. The AI supplies structure and its own words; verse text always comes from the app's own Bible data, never from the AI, so nothing scriptural is ever hallucinated.</p>
-      <p>All of it stays on your device, and prayers, memory verses, and outlines are included in your backup file.</p>` },
+      <p><strong>Writing boxes</strong> \u2014 notes, prayers, answers and outline text use your phone's spell check and grow as you type. <em>Check grammar</em> underneath also checks the grammar; tap a suggestion to use it. It needs a connection and sends the words in that box to <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>, a free checking service, so Berea asks first. No checker catches everything, such as a real word in the wrong place.</p>
+      <p>All of it stays on your device (apart from words you send to be checked), and prayers, memory verses, and outlines are included in your backup file.</p>` },
 
     { id: "h-original", title: "Hebrew and Greek", body: `
       <p>Two separate things, both under <em>Hebrew &amp; Greek</em> below:</p>
@@ -8807,6 +8964,11 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
   });
 
 
+  /* ---- writing boxes ---- */
+  ["#vsNoteInput", "#prayerSheetRequest", "#prayerSheetDetail", "#prayerSheetAnswer", "#writerInput"].forEach((id) => setupWriting($(id)));
+  $("#writerSave").addEventListener("click", () => closeWriter($("#writerInput").value));
+  $("#writerCancel").addEventListener("click", () => closeWriter(null));
+
   /* ---- prayer sheet ---- */
   $("#prayerCategorySel").innerHTML =
     PRAYER_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join("");
@@ -8818,7 +8980,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     if (!currentPrayer) return;
     currentPrayer.lastPrayedAt = Date.now();
     currentPrayer.prayedCount = (currentPrayer.prayedCount || 0) + 1;
-    currentPrayer.detail = $("#prayerSheetDetail").value;
+    readPrayerSheet();
     await putPrayer(currentPrayer);
     $("#prayerSheetBackdrop").classList.remove("show");
     toast("Noted");
@@ -8826,7 +8988,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
   });
   $("#prayerMarkAnswered").addEventListener("click", async () => {
     if (!currentPrayer) return;
-    currentPrayer.detail = $("#prayerSheetDetail").value;
+    readPrayerSheet();
     if (currentPrayer.status === "answered") {
       currentPrayer.status = "active";
       currentPrayer.answeredAt = null;
@@ -8837,7 +8999,6 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     }
     currentPrayer.status = "answered";
     currentPrayer.answeredAt = Date.now();
-    currentPrayer.answerNote = $("#prayerSheetAnswer").value;
     await putPrayer(currentPrayer);
     $("#prayerSheetBackdrop").classList.remove("show");
     const carried = Math.max(1, Math.floor((currentPrayer.answeredAt - currentPrayer.createdAt) / 86400000));
@@ -8846,6 +9007,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
   });
   $("#prayerCategorySel").addEventListener("change", async (ev) => {
     if (!currentPrayer) return;
+    readPrayerSheet();
     currentPrayer.category = ev.target.value;
     await putPrayer(currentPrayer);
     renderPrayerJournal();
