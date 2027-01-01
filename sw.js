@@ -2,10 +2,11 @@
    With signal the page is still fetched fresh. Bible text, study files and your notes
    are not here: the app keeps those itself.
    RELEASE: VERSION must match APP_VERSION in berea.html (tests/check.py looks). */
-const VERSION = "2.3";
+const VERSION = "2.3.1";
 const CACHE = "berea-app-" + VERSION; // other apps on the same site keep their own caches
 const FILES = [
   "berea.html",
+  "index.html", // what the short web address opens
   "manifest.webmanifest",
   "art/cover.jpg",
   "vendor/peerjs.min.js",
@@ -54,7 +55,7 @@ async function page(request) {
 self.addEventListener("fetch", (event) => {
   const request = event.request, url = new URL(request.url), here = new URL("./", self.location);
   if (request.method !== "GET" || url.origin !== here.origin || !url.pathname.startsWith(here.pathname)) return;
-  const file = url.pathname.slice(here.pathname.length);
+  const file = url.pathname.slice(here.pathname.length) || "index.html";
   if (file === "berea.html") event.respondWith(page(request));
   else if (file === ICON || FILES.includes(file)) {
     event.respondWith(caches.open(CACHE).then((c) => c.match(file)).then((hit) => hit || fetch(request)));

@@ -4,14 +4,14 @@ For whoever works on Berea next, person or AI. Read this first. The guide for pe
 
 ## This project
 
-- **Name and repository:** Berea. The app is `berea.html`; the name comes from Acts 17:11.
+- **Name and repository:** Berea, published from `jacorGH/Inspired-Study` at https://jacorgh.github.io/Inspired-Study/. The app is `berea.html`; the name comes from Acts 17:11.
 - **What it is:** a study Bible for the phone that also works for groups. Free, no account, no server.
-- **Size:** in daily use. Version 2.3, December 31, 2026.
+- **Size:** in daily use. Version 2.3.1, December 31, 2026.
 - **Feels like:** a printed study Bible, with facing pages, notes at the foot of the page and cross-references in reach.
 - **Modes:** alone, or a live group study over PeerJS where everyone connects to everyone.
 - **Look:** cream pages, burgundy cover, gold lines. Fraunces for titles, Source Serif for scripture, Inter for buttons.
 - **Store-bound:** no.
-- **Different from the usual standards:** the app stays in one HTML file, because that is what Jacob asked for at the start. `sw.js` and `vendor/` sit beside it so it opens with no signal. No `LICENSE` file yet.
+- **Different from the usual standards:** the app stays in one HTML file, because that is what Jacob asked for at the start. `sw.js` and `vendor/` sit beside it so it opens with no signal. The repository has a GPLv3 `LICENSE` file.
 
 ## The plan
 
@@ -60,6 +60,7 @@ Accounts, ads, analytics, or anything that needs a server of our own.
 | File | What it is |
 |---|---|
 | `berea.html` | The whole app: styles, page, code |
+| `index.html` | What the short address opens. Only sends you on to `berea.html` |
 | `sw.js` | The copy that opens with no signal. Its `VERSION` must match `APP_VERSION` |
 | `manifest.webmanifest`, `.nojekyll` | Home Screen details; tells GitHub to publish files as they are |
 | `vendor/` | PeerJS 1.5.5 and the three typefaces, with their licences |
@@ -126,6 +127,7 @@ Search for these:
 
 ## Mistakes already made
 
+- The app at the short address was `index.html`, while releases 2.1 to 2.3 went to `berea.html`, so Jacob saw no updates. Before a release, look at the real repository and open the real address.
 - The "WEB" download was really the World Messianic Bible (Yeshua, Yochanan), and 21 of its books failed. Check a new source by reading a known verse from it.
 - A sticky header leaves a gap if the box around it has padding at the top, or if anything above it has a `transform`.
 - Safari ignores `speak()` and `prompt()` unless they run directly from the tap, not after waiting for something.

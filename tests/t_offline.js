@@ -8,7 +8,7 @@ const ok = (c, what, extra) => { if (c) { passes++; if (process.env.LOUD) consol
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const site = fs.mkdtempSync(S + '/site-'), BASE = '/berea';     // in a folder, like GitHub Pages
-for (const f of ['berea.html', 'sw.js', 'manifest.webmanifest', 'vendor', 'art', 'data']) fs.cpSync(path.join(APP, f), path.join(site, f), { recursive: true });
+for (const f of ['berea.html', 'index.html', 'sw.js', 'manifest.webmanifest', 'vendor', 'art', 'data']) fs.cpSync(path.join(APP, f), path.join(site, f), { recursive: true });
 fs.writeFileSync(site + '/icon.png', Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'));
 let server, slow = 0, port = 0; const sockets = new Set();
 const serve = () => new Promise((done) => {
@@ -55,7 +55,7 @@ const release = (v) => {                       // what pushing a new version doe
   const first = await version(page);
   await settled(page, first);
   const verse = await page.locator('#readBody .verse').first().innerText();
-  ok(/^\d+\.\d+$/.test(first), 'the page says its version', first);
+  ok(/^\d+(\.\d+)+$/.test(first), 'the page says its version', first);
   ok((await caches_(page)).includes('berea-app-' + first), 'the offline copy is made on the first visit', await caches_(page));
   ok(!(await bar(page)), 'no update bar on a first visit');
   await page.close();

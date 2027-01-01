@@ -9,7 +9,7 @@ if (!fs.existsSync(OLD + '/berea.html')) { console.log('skipped: no older berea.
   console.log('old WEB card:', await page.locator('.trcard:has([data-tr="WEB"]) .trcard-status').innerText());
   await page.tap('#bottomnav [data-view="read"]'); await page.selectOption('#trBadge', 'WEB'); await a.goto('Matthew', 3); console.log('old WEB text:', (await a.text('#readBody .verse[data-verse="13"]')).slice(0, 70));
   await page.selectOption('#trBadge', 'KJV'); await a.goto('John', 3); await page.waitForFunction(() => /begotten/.test(document.querySelector('#readBody').innerText));
-  await page.locator('#readBody .verse[data-verse="16"]').tap(); await page.fill('#vsNoteInput', 'my own note'); await page.waitForSelector('#vsSwatches button'); await page.locator('#vsSwatches button').nth(2).tap(); await page.waitForSelector('.verse.hl-green');
+  await page.locator('#readBody .verse[data-verse="16"]').tap(); await page.waitForSelector('#vsSwatches button'); await a.wait(500); await page.fill('#vsNoteInput', 'my own note'); await page.locator('#vsSwatches button').nth(2).tap(); await page.waitForSelector('.verse.hl-green');
   await page.locator('#readBody .verse[data-verse="16"]').tap(); await page.tap('#vsMemorize'); await a.wait(300);
   const raw = await page.evaluate(() => new Promise((r) => { const q = indexedDB.open('berea'); q.onsuccess = () => { const g = q.result.transaction('memoryVerses').objectStore('memoryVerses').getAll(); g.onsuccess = () => { r([q.result.version, g.result[0].text.slice(0, 40)]); q.result.close(); }; }; })); console.log('old database version and memory verse:', raw);
   await a.ctx.close();

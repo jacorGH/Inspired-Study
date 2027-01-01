@@ -4,7 +4,11 @@ A study Bible for the phone. Read, mark up, look into the Greek and Hebrew, see 
 
 The name is from Acts 17:11. The Bereans "searched the scriptures daily, whether those things were so."
 
-This is **version 2.3** (December 2026). The number is at the foot of **☰ Berea**.
+This is **version 2.3.1** (December 2026). The number is at the foot of **☰ Berea**.
+
+## New in 2.3.1
+
+- The short web address now opens this Berea. Before, it opened an old copy left in `index.html`.
 
 ## New in 2.3
 
@@ -46,7 +50,7 @@ This is **version 2.3** (December 2026). The number is at the foot of **☰ Bere
 
 ## Setting it up
 
-1. Put these in the root of your GitHub repository: `berea.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, `icon.png` (square, 180×180, no transparency), and the `art`, `data` and `vendor` folders. `tools`, `tests` and `PROJECT.md` are for working on Berea.
+1. Put these in the root of your GitHub repository: `index.html`, `berea.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, `icon.png` (square, 180×180, no transparency), and the `art`, `data` and `vendor` folders. `tools`, `tests` and `PROJECT.md` are for working on Berea.
 2. On GitHub, open **Settings › Pages** and choose your main branch, root folder.
 3. Open `https://<your-name>.github.io/<repository>/berea.html`.
 4. On iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
