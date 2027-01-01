@@ -6,7 +6,7 @@ For whoever works on Berea next, person or AI. Read this first. The guide for pe
 
 - **Name and repository:** Berea, published from `jacorGH/Inspired-Study` at https://jacorgh.github.io/Inspired-Study/. The app is `berea.html`; the name comes from Acts 17:11.
 - **What it is:** a study Bible for the phone that also works for groups. Free, no account, no server.
-- **Size:** in daily use. Version 2.3.1, December 31, 2026.
+- **Size:** in daily use. Version 2.3.2, December 31, 2026.
 - **Feels like:** a printed study Bible, with facing pages, notes at the foot of the page and cross-references in reach.
 - **Modes:** alone, or a live group study over PeerJS where everyone connects to everyone.
 - **Look:** cream pages, burgundy cover, gold lines. Fraunces for titles, Source Serif for scripture, Inter for buttons.
@@ -30,6 +30,10 @@ Jacob's new icon (teal B with cross and bookmark), his gold Bible picture at the
 ### 2.3: done December 31, 2026
 
 Bigger writing boxes with spell check (`setupWriting`), a **Check grammar** button (`checkGrammar`, LanguageTool's free public service: only on a tap, asks the first time, must keep the visible link, about 20 checks a minute, no guarantees), a big box in place of the one-line pop-ups for outline text and answers (`askText`), and prayer requests can be reworded. iOS 27 also proofreads as you type on Apple Intelligence iPhones.
+
+### 2.3.2: done December 31, 2026
+
+The King James, both Strong's dictionaries, the tagged King James and the word index save themselves (`autoSave`), because a newly added Home Screen icon starts with empty storage on iPhone. Jacob wants the zip named `Berea.zip`.
 
 ### Step 2 (2.4): a modern Bible that is free to use
 

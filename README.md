@@ -4,7 +4,12 @@ A study Bible for the phone. Read, mark up, look into the Greek and Hebrew, see 
 
 The name is from Acts 17:11. The Bereans "searched the scriptures daily, whether those things were so."
 
-This is **version 2.3.1** (December 2026). The number is at the foot of **☰ Berea**.
+This is **version 2.3.2** (December 2026). The number is at the foot of **☰ Berea**.
+
+## New in 2.3.2
+
+- **The King James and Strong's save themselves** the first time you open Berea with a connection. A bar shows the progress; keep Berea open until it finishes.
+- A new Home Screen icon on iPhone starts empty. To move your notes and prayers to it, save a backup in the old one and restore it in the new one.
 
 ## New in 2.3.1
 

@@ -70,6 +70,8 @@ function answer(url) {
 async function open(o = {}) {
   const profile = o.profile || fs.mkdtempSync(S + '/prof-');
   const ctx = await chromium.launchPersistentContext(profile, { viewport: { width: o.w || 440, height: o.h || 956 }, deviceScaleFactor: o.scale || 1, hasTouch: true, isMobile: true, serviceWorkers: 'block', reducedMotion: o.motion ? 'no-preference' : 'reduce' });
+  // The basics that save themselves would change what other tests start with.
+  if (!o.autoSave) await ctx.addInitScript(() => { window.BEREA_NO_AUTOSAVE = true; });
   await ctx.route('**/*', async (route) => {
     const url = route.request().url(); log.asked.push(url);
     if (net.off && !/berea\.test\/(berea\.html)?($|#|\?)/.test(url)) return route.abort('internetdisconnected');

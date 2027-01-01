@@ -34,6 +34,7 @@ const release = (v) => {                       // what pushing a new version doe
   const profile = fs.mkdtempSync(S + '/off-');
   const ctx = await chromium.launchPersistentContext(profile, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   let internet = true; const errors = [];
+  await ctx.addInitScript(() => { window.BEREA_NO_AUTOSAVE = true; });
   // Bible text and the other outside sites, played from disk, or cut off with the rest.
   await ctx.route((u) => u.hostname !== '127.0.0.1', async (route) => {
     const r = internet && answer(route.request().url());

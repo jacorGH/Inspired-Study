@@ -753,6 +753,9 @@
   #updateBar span { flex: 1; }
   #updateBar button { min-height: 44px; min-width: 72px; }
   #updateLater { background: none; border: none; color: var(--cover); font-weight: 600; }
+  #saveBar { flex: 0 0 auto; padding: 5px 12px; border-top: 1px solid var(--line); background: var(--panel); font-family: var(--font-ui); font-size: 12.5px; line-height: 1.35; color: var(--ink-soft); }
+  #saveBar[hidden] { display: none; }
+  #saveBar progress { display: block; width: 100%; height: 4px; margin-top: 3px; accent-color: var(--cover); }
 
   /* ---------- Study (mesh session) ---------- */
   .study-problem { border-color: var(--gilt); background: var(--hl-yellow); color: var(--ink); }
@@ -1140,6 +1143,8 @@
     <div id="notesBody"></div>
   </div>
   </div>
+
+  <div id="saveBar" hidden role="status"><span id="saveText"></span><progress id="saveProgress" max="100" value="0"></progress></div>
 
   <div id="updateBar" hidden>
     <span data-i18n="update_ready">A newer Berea is ready.</span>
@@ -3937,7 +3942,7 @@
      Bump DATA_VERSION whenever a file in data/ changes, or phones keep the
      copy they already have.
   ===================================================================== */
-  const APP_VERSION = "2.3.1";
+  const APP_VERSION = "2.3.2";
   const DATA_VERSION = 1;
 
   Object.assign(STRINGS.en, {
@@ -3949,7 +3954,7 @@
     grammar_ask: "To check grammar, Berea sends the words in this box to LanguageTool.org. Send them now, and whenever you tap Check grammar?",
     write_heading: "Heading", write_text: "Text", write_point: "Point", write_question: "Discussion question",
     write_answer: "Answer or notes", write_answer_edit: "Answer or notes (empty removes it)", write_edit: "Edit text",
-    journal_mode_notes: "Notes", notes_find: "Search your notes\u2026", notes_marked: "Highlighted",
+    save_progress: "Saving to your phone: {what}", save_kjv: "King James Bible", save_hebrew: "Hebrew dictionary", save_greek: "Greek dictionary", save_tagged: "Strong\u2019s numbers", save_index: "word index", save_done: "The King James and Strong\u2019s are saved on this phone.", save_failed: "Not everything saved. Berea will try again next time.", journal_mode_notes: "Notes", notes_find: "Search your notes\u2026", notes_marked: "Highlighted",
     notes_empty: "Nothing here yet. Tap a verse while reading to write a note or highlight it.", notes_none: "No note or highlight matches.",
     tab_new: "New tab", tab_this_chapter: "This chapter ({ref})", tab_ready: "Old Testament in the New",
     update_ready: "A newer Berea is ready.", update_now: "Update", update_later: "Later",
@@ -4051,7 +4056,7 @@
     grammar_ask: "Para revisar la gram\u00e1tica, Berea env\u00eda las palabras de este cuadro a LanguageTool.org. \u00bfEnviarlas ahora, y cada vez que toques Revisar gram\u00e1tica?",
     write_heading: "T\u00edtulo", write_text: "Texto", write_point: "Punto", write_question: "Pregunta para conversar",
     write_answer: "Respuesta o notas", write_answer_edit: "Respuesta o notas (vac\u00edo la borra)", write_edit: "Editar texto",
-    journal_mode_notes: "Notas", notes_find: "Busca en tus notas\u2026", notes_marked: "Resaltado",
+    save_progress: "Guardando en tu tel\u00e9fono: {what}", save_kjv: "Biblia King James", save_hebrew: "diccionario hebreo", save_greek: "diccionario griego", save_tagged: "n\u00fameros de Strong", save_index: "\u00edndice de palabras", save_done: "La King James y Strong ya est\u00e1n guardados en este tel\u00e9fono.", save_failed: "No se guard\u00f3 todo. Berea lo intentar\u00e1 la pr\u00f3xima vez.", journal_mode_notes: "Notas", notes_find: "Busca en tus notas\u2026", notes_marked: "Resaltado",
     notes_empty: "Todav\u00eda no hay nada. Toca un vers\u00edculo al leer para escribir una nota o resaltarlo.", notes_none: "Ninguna nota o resaltado coincide.",
     tab_new: "Pesta\u00f1a nueva", tab_this_chapter: "Este cap\u00edtulo ({ref})", tab_ready: "El Antiguo Testamento en el Nuevo",
     update_ready: "Hay una versi\u00f3n nueva de Berea.", update_now: "Actualizar", update_later: "Luego",
@@ -7619,7 +7624,7 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
       <p><strong>Berea</strong> is a study Bible that works offline and lets a group read together. The name is from Acts 17:11 — the Bereans "searched the scriptures daily, whether those things were so." That's the idea: check things for yourself.</p>
       <p>Nothing needs setting up to read. Tap the reference at the top to jump to any book and chapter, and use the dropdown beside it to switch translation.</p>
       <p><strong>Getting around:</strong> the bottom bar holds the five places you'll use daily — Read, Compare, Search, Study and Journal. Downloads, this guide, apologetics and backups live here in <em>☰ Berea</em> at the top left.</p>
-      <p><strong>First thing worth doing:</strong> under <em>Translations</em> below, download KJV or WEB. That makes the whole Bible available with no connection and switches on full-text search. Other translations load as you read and cache themselves.</p>
+      <p><strong>Saved for you:</strong> the first time you open Berea with a connection, the King James and Strong\u2019s save themselves, so they work with no signal. Keep Berea open until the bar at the bottom finishes. WEB and RV1909 can be downloaded under <em>Translations</em> below. Other translations load as you read and cache themselves.</p>
       <p><strong>Add it to your home screen</strong> (Share → Add to Home Screen on iPhone) and it opens like an app, full screen.</p>
       <p><strong>No signal?</strong> After you've opened Berea once with a connection, it opens without one, with every Bible and study file you've downloaded. When a newer version is waiting, a bar offers <em>Update</em>.</p>` },
 
@@ -9128,6 +9133,56 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     $("#updateLater").addEventListener("click", () => { $("#updateBar").hidden = true; });
   }
 
+  /* ---- the basics save themselves ----
+     The King James and Strong's are saved on the phone without being asked,
+     one piece at a time, skipping what is already there. Anything that fails is
+     tried again the next time Berea opens or the connection comes back. Each
+     Home Screen icon has its own storage on iPhone, so a new one starts here. */
+  let autoSaving = false;
+  async function autoSave() {
+    if (autoSaving || window.BEREA_NO_AUTOSAVE || navigator.onLine === false) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+    autoSaving = true;
+    const have = async (id, flag) => { const m = await getMeta(id); return !!(m && m[flag || "downloaded"]); };
+    const steps = [
+      ["save_kjv", () => have("KJV"), async (p) => {
+        const failed = await downloadTranslation("KJV", p);
+        searchIndexCache.KJV = null;
+        if (failed.length) throw new Error("some books failed");
+      }],
+      ["save_hebrew", () => have("strongs-hebrew"), (p) => downloadStrongsDict("hebrew", p)],
+      ["save_greek", () => have("strongs-greek"), (p) => downloadStrongsDict("greek", p)],
+      ["save_tagged", () => have("tagged-KJV"), (p) => downloadTaggedText("KJV", p)],
+      ["save_index", () => have("concordance", "built"), (p) => buildConcordanceIndex(p)],
+    ];
+    try {
+      const todo = [];
+      for (const s of steps) if (!(await s[1]())) todo.push(s);
+      if (!todo.length) return;
+      let n = 0, failed = 0;
+      for (const [name, done, run] of todo) {
+        const show = (part) => {
+          $("#saveText").textContent = msg("save_progress", { what: t(name) });
+          $("#saveProgress").value = Math.round(((n + part) / todo.length) * 100);
+          $("#saveBar").hidden = false;
+        };
+        show(0);
+        // One failure (a site that is down) shouldn't stop the others.
+        try { await run((d, total) => show(d / total)); }
+        catch (e) { failed++; console.warn("Couldn't save", name, e); }
+        n++;
+        strongsSearchCache = null;
+        if (state.view === "library") { renderLibrary(); renderStrongsCards(); renderTaggedCards(); renderConcordanceCard(); }
+      }
+      toast(t(failed ? "save_failed" : "save_done"));
+    } catch (e) {
+      console.warn("Couldn't save the basics", e);
+    } finally {
+      $("#saveBar").hidden = true;
+      autoSaving = false;
+    }
+  }
+
   async function boot() {
     try { await openDB(); }
     catch (e) { toast("This browser doesn't support offline storage — reading will still work online."); }
@@ -9142,6 +9197,8 @@ Use only standard ASCII characters in your reply \u2014 no curly/smart quotes, n
     setView("read");
     maybeShowFirstRunHint();
     keepOffline();
+    setTimeout(autoSave, 1500);
+    window.addEventListener("online", autoSave);
     // From the Home Screen, ask the phone not to clear notes and downloads when space runs low.
     if ((navigator.standalone || matchMedia("(display-mode: standalone)").matches) && navigator.storage && navigator.storage.persist) {
       navigator.storage.persist().catch(() => {});

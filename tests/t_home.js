@@ -27,6 +27,7 @@ const cut = () => new Promise((done) => { sockets.forEach((s) => s.destroy()); s
   const profile = fs.mkdtempSync(S + '/homep-');
   const ctx = await chromium.launchPersistentContext(profile, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   let internet = true; const errors = [];
+  await ctx.addInitScript(() => { window.BEREA_NO_AUTOSAVE = true; });
   await ctx.route((u) => u.hostname !== '127.0.0.1', async (route) => {
     const r = internet && answer(route.request().url());
     if (!r) return route.abort('internetdisconnected');
@@ -40,7 +41,7 @@ const cut = () => new Promise((done) => { sockets.forEach((s) => s.destroy()); s
     // The page that was really at this address: write a note and a prayer in it.
     front(OLD);
     const page = await open(); await page.waitForSelector('#readBody .verse');
-    await page.locator('#readBody .verse').first().tap(); await page.fill('#vsNoteInput', 'written in the old page'); await page.waitForSelector('#vsSwatches button'); await page.locator('#vsSwatches button').nth(2).tap(); await page.waitForTimeout(600);
+    await page.locator('#readBody .verse').first().tap(); await page.waitForSelector('#vsSwatches button'); await page.waitForTimeout(500); await page.fill('#vsNoteInput', 'written in the old page'); await page.locator('#vsSwatches button').nth(2).tap(); await page.waitForTimeout(600);
     await page.tap('#bottomnav [data-view="journal"]'); await page.waitForSelector('#prayerAddInput'); await page.waitForTimeout(500);
     await page.fill('#prayerAddInput', 'an old request'); await page.locator('#prayerAddForm button').tap(); await page.waitForSelector('.prayer-row');
     await page.close();
